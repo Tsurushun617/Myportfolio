@@ -44,6 +44,17 @@
   </header>
 
   <main id="main">
+
+    <section class="page-hero">
+      <div class="wrap">
+        <a class="back-link" href="../works.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> 制作物一覧へ</a>
+        <h1 class="detail__title">あおぞら作文教室</h1>
+        <div class="detail__meta">
+          <span class="badge badge--cat">Webサイト</span>
+          <span class="badge badge--role">チーム制作（メイン担当）</span>
+        </div>
+      </div>
+    </section>
     <section class="section">
       <div class="wrap" data-work-detail>
       <div class="detail">
@@ -62,6 +73,109 @@
           </dl>
           
         </div>
+      </div>
+      <div class="code-cases">
+        <h2 class="code-cases__title" id="code-cases-title">コードと設計の工夫</h2>
+        <p class="code-cases__note">実際に書いたコードの抜粋です。掲載にあたり、関数名やページ名、一部のコメントを匿名化しています。</p>
+        
+      <article class="code-case">
+        <h3 class="code-case__title">画面幅とUser-Agentのずれで崩れるカルーセルを、判定をそろえて直す</h3>
+        <dl class="code-case__points">
+          <dt>悩み</dt><dd>スマートフォン幅で見ると、担当講師のカルーセルが崩れることがありました。カルーセルを動かす処理は画面幅で判定していた一方、そのCSSはUser-Agent（端末の種類）で読み込みを分けていたため、「画面は狭いが端末はパソコン」と判定される環境で、CSSだけが読み込まれない状態になっていました。</dd>
+          <dt>工夫</dt><dd>CSSの読み込みを、JavaScriptと同じ画面幅の条件（750px以下）にそろえました。原因と、なぜこの判定にしたかをコメントに残しています。</dd>
+        </dl>
+        <div class="code-case__code">
+          <p class="code-case__lang">PHP</p>
+          <pre tabindex="0"><code>// swiper.css は User-Agent（wp_is_mobile）ではなく画面幅で読み込む。
+// Swiper の起動判定は js/common.js の matchMedia(&quot;(max-width: 750px)&quot;) ＝画面幅であり、
+// CSS を UA で出し分けると「画面は狭いが UA はデスクトップ」の環境（DevTools 等）で
+// Swiper だけ起動して CSS が無い状態になり、担当講師カルーセルが崩れる。
+// media 属性を JS と同じブレークポイントに揃え、UA に依存せず整合させる。
+echo &#39;&lt;link rel=&quot;stylesheet&quot; media=&quot;(max-width: 750px)&quot; href=&quot;&#39; . get_template_directory_uri() . &#39;/css/swiper.css?&#39; . date(&#39;ymd-Hi&#39;) . &#39;&quot;&gt;&#39; . &quot;\n&quot;;</code></pre>
+        </div>
+      </article>
+      <article class="code-case">
+        <h3 class="code-case__title">ページ内リンクで開いたときだけ崩れるカルーセルを、原因から直す</h3>
+        <dl class="code-case__points">
+          <dt>悩み</dt><dd>講師紹介ページを、特定の講師へのリンク（/teacher#講師名）で開くとカードが端に寄り、矢印が枠の外に消えていました。再読み込みすると直るため、原因が分かりにくい不具合でした。</dd>
+          <dt>工夫</dt><dd>ブラウザがリンク先を見せようとして、カルーセルの枠そのものを横にスクロールさせていることを突き止めました。そのずれを打ち消し、目的の講師まではカルーセル側の機能で移動させています。画像の読み込みあとに再びずれる場合にも備えました。</dd>
+        </dl>
+        <div class="code-case__code">
+          <p class="code-case__lang">JavaScript</p>
+          <pre tabindex="0"><code>// アンカー付きURL（例: /teacher#teacher-a）で遷移すると、ブラウザは
+// 対象要素を見せるために overflow:hidden のswiperコンテナ自体を
+// 横スクロール（scrollLeft）させる。SwiperはこのscrollLeftを関知しないため
+// transformと二重にずれ、カードが端に寄り矢印が枠外に消える崩れが起きる
+// （リロードで直るのは、再読込時はアンカーへの再スクロールが行われないため）。
+// scrollLeftをリセットし、対象スライドへはSwiperのAPIで正しく移動する。
+container.scrollLeft = 0;
+if (location.hash) {
+  const hashId = location.hash.slice(1);
+  const realSlides = Array.from(container.querySelectorAll(&quot;.swiper-slide&quot;)).filter(
+    (slide) =&gt; !slide.classList.contains(&quot;swiper-slide-duplicate&quot;)
+  );
+  const hashIndex = realSlides.findIndex((slide) =&gt; slide.id === hashId);
+  if (hashIndex !== -1) {
+    swiperInstance.slideToLoop(hashIndex, 0);
+  }
+}
+
+// 画像の遅延読み込み等で読み込み完了時にブラウザがアンカー位置へ再スクロールし、
+// swiperコンテナのscrollLeftが再び汚れる場合に備えて、loadでも解除する
+$(window).on(&quot;load&quot;, function () {
+  document.querySelectorAll(&quot;.swiper-container&quot;).forEach(function (container) {
+    container.scrollLeft = 0;
+  });
+});</code></pre>
+        </div>
+      </article>
+      <article class="code-case">
+        <h3 class="code-case__title">トップのメインビジュアルを、ライブラリなしのフェード切り替えにする</h3>
+        <dl class="code-case__points">
+          <dt>悩み</dt><dd>トップのメインビジュアルを、動画から画像4点の切り替えに変えることになりました。スライダーのライブラリを足すと、そのぶん読み込みが重くなります。</dd>
+          <dt>工夫</dt><dd>クラス名を付け替えるだけの短い処理にし、切り替えの動きはCSSに任せました。1枚目の画像だけ優先して読み込ませ、表示が遅れないようにしています。</dd>
+        </dl>
+        <div class="code-case__code">
+          <p class="code-case__lang">JavaScript</p>
+          <pre tabindex="0"><code>(function () {
+  var items = document.querySelectorAll(&quot;.mv-slide__item&quot;);
+  if (items.length &lt; 2) return;
+  var INTERVAL = 5000;
+  var current = 0;
+  var prev = -1;
+  setInterval(function () {
+    if (prev &gt;= 0) items[prev].classList.remove(&quot;is-prev&quot;);
+    items[current].classList.remove(&quot;is-active&quot;);
+    items[current].classList.add(&quot;is-prev&quot;);
+    prev = current;
+    current = (current + 1) % items.length;
+    items[current].classList.add(&quot;is-active&quot;);
+  }, INTERVAL);
+})();</code></pre>
+        </div>
+      </article>
+      <article class="code-case">
+        <h3 class="code-case__title">コラム一覧の件数と並び順を、テンプレートの外で決める</h3>
+        <dl class="code-case__points">
+          <dt>悩み</dt><dd>コラムの一覧とカテゴリ別一覧で、表示件数と並び順をそろえる必要がありました。テンプレートごとに検索条件を書くと、片方だけ直し忘れが起きます。</dd>
+          <dt>工夫</dt><dd>WordPressが記事を取りに行く直前に条件を差し込み、一覧とカテゴリ別一覧の両方に同じ条件が効くようにしました。管理画面の一覧には影響しないようにしています。</dd>
+        </dl>
+        <div class="code-case__code">
+          <p class="code-case__lang">PHP</p>
+          <pre tabindex="0"><code>function column_archive_query($query) {
+  if (is_admin() || !$query-&gt;is_main_query()) {
+    return;
+  }
+  if (!is_post_type_archive(&#39;column&#39;) &amp;&amp; !is_tax(&#39;column_cat&#39;)) {
+    return;
+  }
+  $query-&gt;set(&#39;posts_per_page&#39;, 9);
+  $query-&gt;set(&#39;orderby&#39;, &#39;date&#39;);
+  $query-&gt;set(&#39;order&#39;, &#39;DESC&#39;);
+}
+add_action(&#39;pre_get_posts&#39;, &#39;column_archive_query&#39;);</code></pre>
+        </div>
+      </article>
       </div>
       </div>
     </section>

@@ -44,6 +44,17 @@
   </header>
 
   <main id="main">
+
+    <section class="page-hero">
+      <div class="wrap">
+        <a class="back-link" href="../works.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> 制作物一覧へ</a>
+        <h1 class="detail__title">命涼（inochiryo）LP</h1>
+        <div class="detail__meta">
+          <span class="badge badge--cat">LP</span>
+          <span class="badge badge--role">単独制作</span>
+        </div>
+      </div>
+    </section>
     <section class="section">
       <div class="wrap" data-work-detail>
       <div class="detail">
@@ -62,6 +73,97 @@
           </dl>
           
         </div>
+      </div>
+      <div class="code-cases">
+        <h2 class="code-cases__title" id="code-cases-title">コードと設計の工夫</h2>
+        <p class="code-cases__note">実際に書いたコードの抜粋です。掲載にあたり、関数名やページ名、一部のコメントを匿名化しています。</p>
+        
+      <article class="code-case">
+        <h3 class="code-case__title">他の製品との比較を、意味の通る表で組む</h3>
+        <dl class="code-case__points">
+          <dt>悩み</dt><dd>「なぜ命涼を選ぶのか」を、ビニールテント・プレハブ小屋・簡易パーテーションと比べて見せる必要がありました。記号（◎○△×）だけを画像で並べると、読み上げでは何も伝わりません。</dd>
+          <dt>工夫</dt><dd>見出しの行は thead、各行の項目名は tbody の th にして、表として読めるようにしました。記号の画像には「二重丸」などの alt を付け、その横に理由を文字で書いています。計算の前提は caption に入れました。スマートフォンでは横にスクロールし、スクロールできることをヒントで示します。</dd>
+        </dl>
+        <div class="code-case__code">
+          <p class="code-case__lang">HTML</p>
+          <pre tabindex="0"><code>&lt;div class=&quot;table-wrapper js-scroll&quot;&gt;
+  &lt;table class=&quot;comparison-table&quot; aria-label=&quot;工場特化の優位性比較表&quot;&gt;
+    &lt;caption class=&quot;table-caption&quot;&gt;※900×1800mm(2人用)サイズで計算&lt;/caption&gt;
+    &lt;thead&gt;
+      &lt;tr&gt;
+        &lt;th class=&quot;th-blue&quot;&gt;比較項目&lt;/th&gt;
+        &lt;th class=&quot;th-red&quot;&gt;命涼&lt;/th&gt;
+        &lt;th class=&quot;th-blue&quot;&gt;ビニールテント&lt;/th&gt;
+        &lt;th class=&quot;th-blue&quot;&gt;プレハブ小屋&lt;/th&gt;
+        &lt;th class=&quot;th-blue&quot;&gt;簡易パーテーション&lt;/th&gt;
+      &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+      &lt;tr&gt;
+        &lt;th class=&quot;row-header&quot;&gt;工場内設置&lt;/th&gt;
+        &lt;td class=&quot;td-red&quot;&gt;
+          &lt;img src=&quot;images/icon_reason-nijumaru.png&quot; alt=&quot;二重丸&quot; class=&quot;icon&quot;&gt;
+          &lt;span&gt;防炎認定&lt;/span&gt;
+        &lt;/td&gt;
+        &lt;td&gt;
+          &lt;img src=&quot;images/icon_reason-batsu.png&quot; alt=&quot;バツ&quot; class=&quot;icon&quot;&gt;
+          &lt;span&gt;静電気リスク&lt;/span&gt;
+        &lt;/td&gt;
+        &lt;td&gt;
+          &lt;img src=&quot;images/icon_reason-sankaku.svg&quot; alt=&quot;三角&quot; class=&quot;icon&quot;&gt;
+          &lt;span&gt;工事必要&lt;/span&gt;
+        &lt;/td&gt;
+        &lt;!-- 以降、同じ構造で項目が続く --&gt;
+      &lt;/tr&gt;
+    &lt;/tbody&gt;
+  &lt;/table&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+      </article>
+      <article class="code-case">
+        <h3 class="code-case__title">ハンバーガーメニューの開閉を、読み上げにも伝える</h3>
+        <dl class="code-case__points">
+          <dt>悩み</dt><dd>メニューの開閉を見た目だけで切り替えると、スクリーンリーダーを使う人には、今メニューが開いているのかが伝わりません。</dd>
+          <dt>工夫</dt><dd>開閉のたびに aria-expanded と aria-label を書き換え、メニュー内のリンクを押したときも閉じた状態に戻します。ボタンやメニューが見つからないページでは何もしません。</dd>
+        </dl>
+        <div class="code-case__code">
+          <p class="code-case__lang">JavaScript</p>
+          <pre tabindex="0"><code>document.addEventListener(&#39;DOMContentLoaded&#39;, function() {
+  const hamburgerBtn = document.getElementById(&#39;js-hamburger&#39;);
+  const globalNav = document.getElementById(&#39;global-nav&#39;);
+
+  if (hamburgerBtn &amp;&amp; globalNav) {
+    hamburgerBtn.addEventListener(&#39;click&#39;, function() {
+      const isExpanded = hamburgerBtn.getAttribute(&#39;aria-expanded&#39;) === &#39;true&#39;;
+
+      if (isExpanded) {
+        // メニューを閉じる
+        hamburgerBtn.setAttribute(&#39;aria-expanded&#39;, &#39;false&#39;);
+        hamburgerBtn.setAttribute(&#39;aria-label&#39;, &#39;メニューを開く&#39;);
+        hamburgerBtn.classList.remove(&#39;is-active&#39;);
+        globalNav.classList.remove(&#39;is-active&#39;);
+      } else {
+        // メニューを開く
+        hamburgerBtn.setAttribute(&#39;aria-expanded&#39;, &#39;true&#39;);
+        hamburgerBtn.setAttribute(&#39;aria-label&#39;, &#39;メニューを閉じる&#39;);
+        hamburgerBtn.classList.add(&#39;is-active&#39;);
+        globalNav.classList.add(&#39;is-active&#39;);
+      }
+    });
+
+    // メニュー内のリンクをクリックしたらメニューを閉じる
+    globalNav.querySelectorAll(&#39;a&#39;).forEach(link =&gt; {
+      link.addEventListener(&#39;click&#39;, function() {
+        hamburgerBtn.setAttribute(&#39;aria-expanded&#39;, &#39;false&#39;);
+        hamburgerBtn.setAttribute(&#39;aria-label&#39;, &#39;メニューを開く&#39;);
+        hamburgerBtn.classList.remove(&#39;is-active&#39;);
+        globalNav.classList.remove(&#39;is-active&#39;);
+      });
+    });
+  }
+});</code></pre>
+        </div>
+      </article>
       </div>
       </div>
     </section>

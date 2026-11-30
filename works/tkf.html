@@ -44,6 +44,17 @@
   </header>
 
   <main id="main">
+
+    <section class="page-hero">
+      <div class="wrap">
+        <a class="back-link" href="../works.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> 制作物一覧へ</a>
+        <h1 class="detail__title">東京ニットファッション工業組合（TKF）</h1>
+        <div class="detail__meta">
+          <span class="badge badge--cat">Webサイト</span>
+          <span class="badge badge--role">単独改修</span>
+        </div>
+      </div>
+    </section>
     <section class="section">
       <div class="wrap" data-work-detail>
       <div class="detail">
@@ -62,6 +73,232 @@
           </dl>
           
         </div>
+      </div>
+      <div class="code-cases">
+        <h2 class="code-cases__title" id="code-cases-title">コードと設計の工夫</h2>
+        <p class="code-cases__note">実際に書いたコードの抜粋です。掲載にあたり、関数名やページ名、一部のコメントを匿名化しています。</p>
+        
+      <article class="code-case">
+        <h3 class="code-case__title">記事の見出しから、目次を自動で作る</h3>
+        <dl class="code-case__points">
+          <dt>悩み</dt><dd>記事ごとに目次を手で入力すると、見出しを直したときに目次の直し忘れが起き、リンク先もずれます。</dd>
+          <dt>工夫</dt><dd>編集者が入力した見出しの行だけを順に拾い、目次の項目とリンク先のIDを自動で作るようにしました。本文側と番号の付け方をそろえる必要がある点は、コメントに残しています。</dd>
+        </dl>
+        <div class="code-case__code">
+          <p class="code-case__lang">PHP</p>
+          <pre tabindex="0"><code>/*
+ * 本文モジュールの見出しを拾って目次の項目配列を返す(自動生成用)
+ *
+ * カスタムフィールドの「見出し」行だけを見ている。
+ * 本文欄の中に直接書かれた見出しは拾えない。
+ * 拾うにはHTMLのパースが要るため、必要になった時点で別途対応する。
+ *
+ * 戻り値: array( array( &#39;level&#39; =&gt; 1|2, &#39;text&#39; =&gt; &#39;...&#39;, &#39;anchor&#39; =&gt; &#39;toc-1&#39; ), ... )
+ *   level 1 = h2(数字の項目) / level 2 = h3(英小文字の項目)。
+ *   h4 以下はデザインの目次に階層が無いため拾わない。
+ */
+function article_collect_headings( $post_id ) {
+  $items = array();
+  if ( ! function_exists( &#39;have_rows&#39; ) || ! have_rows( &#39;blog_module&#39;, $post_id ) ) {
+    return $items;
+  }
+  $index = 0;
+  while ( have_rows( &#39;blog_module&#39;, $post_id ) ) {
+    the_row();
+    if ( get_row_layout() !== &#39;blog_mod_title&#39; ) {
+      continue;
+    }
+    $index++;
+    $text = get_sub_field( &#39;blog_mod_title&#39; );
+    $tag  = get_sub_field( &#39;blog_mod_class&#39; );
+    if ( ! $text ) {
+      continue;
+    }
+    if ( &#39;h2&#39; === $tag ) {
+      $level = 1;
+    } elseif ( &#39;h3&#39; === $tag ) {
+      $level = 2;
+    } else {
+      continue; // h4 以下は目次に出さない
+    }
+    $items[] = array(
+      &#39;level&#39;  =&gt; $level,
+      &#39;text&#39;   =&gt; $text,
+      &#39;anchor&#39; =&gt; article_heading_id( $index ),
+    );
+  }
+  return $items;
+}</code></pre>
+        </div>
+      </article>
+      <article class="code-case">
+        <h3 class="code-case__title">入れ子の目次を、正しいHTMLで出力する</h3>
+        <dl class="code-case__points">
+          <dt>悩み</dt><dd>大項目と小項目のある目次は、小項目のリストを置く位置を誤ると不正なHTMLになります。また、未入力の項目から、行き先のない空リンクが出ていました。</dd>
+          <dt>工夫</dt><dd>小項目のリストは直前の大項目の中に入れ、開いたタグを変数で管理して必ず閉じるようにしました。カスタムフィールドが未入力のときに返る値の違いも確かめ、空リンクが出ないようにしています。</dd>
+        </dl>
+        <div class="code-case__code">
+          <p class="code-case__lang">PHP</p>
+          <pre tabindex="0"><code>function article_render_toc( $items ) {
+  if ( empty( $items ) ) {
+    return;
+  }
+  // 小項目の ol は「直前の li の中」に入れる。li の兄弟として置くと不正なHTMLになるため。
+  $open_child = false; // 小項目の ol を開いているか
+  $open_item  = false; // 大項目の li を開いたままにしているか
+  echo &#39;&lt;div class=&quot;toc&quot;&gt;&#39;;
+  echo &#39;&lt;p class=&quot;toc_title&quot;&gt;目次&lt;/p&gt;&#39;;
+  echo &#39;&lt;ol class=&quot;toc_list&quot;&gt;&#39;;
+  foreach ( $items as $item ) {
+    $level = ( isset( $item[&#39;level&#39;] ) &amp;&amp; 2 === (int) $item[&#39;level&#39;] ) ? 2 : 1;
+    // フィールドが存在しない場合、取得関数は null ではなく false を返す。
+    // 素通しすると &#39;&#39; !== false が真になり、href=&quot;#&quot; の空リンクが生える。
+    // 文字列でないものはすべて「未入力」として扱う。
+    $text   = ( isset( $item[&#39;text&#39;] ) &amp;&amp; is_string( $item[&#39;text&#39;] ) ) ? $item[&#39;text&#39;] : &#39;&#39;;
+    $anchor = ( isset( $item[&#39;anchor&#39;] ) &amp;&amp; is_string( $item[&#39;anchor&#39;] ) ) ? $item[&#39;anchor&#39;] : &#39;&#39;;
+    if ( &#39;&#39; === $text ) {
+      continue;
+    }
+    $label = ( &#39;&#39; !== $anchor )
+      ? &#39;&lt;a href=&quot;#&#39; . esc_attr( $anchor ) . &#39;&quot;&gt;&#39; . esc_html( $text ) . &#39;&lt;/a&gt;&#39;
+      : esc_html( $text );
+
+    if ( 1 === $level ) {
+      if ( $open_child ) { echo &#39;&lt;/ol&gt;&#39;; $open_child = false; }
+      if ( $open_item )  { echo &#39;&lt;/li&gt;&#39;; $open_item  = false; }
+      echo &#39;&lt;li class=&quot;toc_item&quot;&gt;&#39; . $label;
+      $open_item = true;
+      continue;
+    }
+
+    // 小項目。大項目より先に小項目が来た場合に備えて、親の li が無ければ空で開く
+    if ( ! $open_child ) {
+      if ( ! $open_item ) {
+        echo &#39;&lt;li class=&quot;toc_item&quot;&gt;&#39;;
+        $open_item = true;
+      }
+      echo &#39;&lt;ol class=&quot;toc_list-child&quot;&gt;&#39;;
+      $open_child = true;
+    }
+    echo &#39;&lt;li class=&quot;toc_item&quot;&gt;&#39; . $label . &#39;&lt;/li&gt;&#39;;
+  }
+  if ( $open_child ) {
+    echo &#39;&lt;/ol&gt;&#39;;
+  }
+  if ( $open_item ) {
+    echo &#39;&lt;/li&gt;&#39;;
+  }
+  echo &#39;&lt;/ol&gt;&#39;;
+  echo &#39;&lt;/div&gt;&#39;;
+}</code></pre>
+        </div>
+      </article>
+      <article class="code-case">
+        <h3 class="code-case__title">表の見出しセルに、列と行のどちらの見出しかを明示する</h3>
+        <dl class="code-case__points">
+          <dt>悩み</dt><dd>見出し行と、各行の左端の見出しが同時にある表では、読み上げソフトがどのセルの見出しなのかを判断しにくくなります。</dd>
+          <dt>工夫</dt><dd>見出しセルに scope 属性を付け、列の見出しか行の見出しかを明示しました。理由はコード内のコメントに残しています。</dd>
+        </dl>
+        <div class="code-case__code">
+          <p class="code-case__lang">PHP / HTML</p>
+          <pre tabindex="0"><code>&lt;table class=&quot;&lt;?php echo $table_class; ?&gt;&quot;&gt;
+  &lt;?php // scope=&quot;col&quot;/&quot;row&quot; は、見出し行(thead)と各行左端のth(行見出し)が
+        // 同時に存在する二次元の表になりうるため、どちらの見出しか明示して紐付ける ?&gt;
+  &lt;?php if ( $has_head ) : ?&gt;
+  &lt;thead&gt;
+    &lt;tr class=&quot;head&quot;&gt;
+      &lt;th scope=&quot;col&quot;&gt;&lt;?php echo $th01 ? $th01 : &#39;&amp;nbsp;&#39;; ?&gt;&lt;/th&gt;
+      &lt;th scope=&quot;col&quot;&gt;&lt;?php echo $th02 ? $th02 : &#39;&amp;nbsp;&#39;; ?&gt;&lt;/th&gt;
+    &lt;/tr&gt;
+  &lt;/thead&gt;
+  &lt;?php endif; ?&gt;
+  &lt;?php foreach ( $rows as $row ) : ?&gt;
+  &lt;tr&gt;
+    &lt;th scope=&quot;row&quot;&gt;&lt;?php echo $row[&#39;td01&#39;]; ?&gt;&lt;/th&gt;
+    &lt;td&gt;&lt;?php echo $row[&#39;td02&#39;]; ?&gt;&lt;/td&gt;
+  &lt;/tr&gt;
+  &lt;?php endforeach; ?&gt;
+&lt;/table&gt;</code></pre>
+        </div>
+      </article>
+      <article class="code-case">
+        <h3 class="code-case__title">人材募集の記事に、投稿タイプごとのタグを自動で出す</h3>
+        <dl class="code-case__points">
+          <dt>悩み</dt><dd>インタビュー・職場環境・募集企業は、それぞれ別のタクソノミー（分類）を持ちます。タグの出力を3種類のテンプレートに書くと、分類を足すたびに3か所を直すことになります。</dd>
+          <dt>工夫</dt><dd>投稿タイプとタクソノミーの対応表を配列で1か所に持ち、現在の投稿タイプから分類を選んで、付いているタームを全件出力します。分類が1つも付いていない記事では get_the_terms() が false を返すため、配列に直してから判定しています。</dd>
+        </dl>
+        <div class="code-case__code">
+          <p class="code-case__lang">PHP</p>
+          <pre tabindex="0"><code>$tags_taxonomyMap = array(
+	&#39;recruit_voice&#39;     =&gt; &#39;voice_cat&#39;,
+	&#39;recruit_workplace&#39; =&gt; &#39;workplace_cat&#39;,
+	&#39;recruit_company&#39;   =&gt; &#39;company_cat&#39;,
+);
+$tags_postType = get_post_type();
+$tags_taxonomy = isset( $tags_taxonomyMap[ $tags_postType ] )
+	? $tags_taxonomyMap[ $tags_postType ]
+	: &#39;&#39;;
+$tags_terms = $tags_taxonomy
+	? get_the_terms( get_the_ID(), $tags_taxonomy )
+	: array();
+if ( ! is_array( $tags_terms ) ) {
+	// タームが1つも無い場合、get_the_terms() は array() ではなく false を返す
+	$tags_terms = array();
+}
+?&gt;
+&lt;?php if ( ! empty( $tags_terms ) ) : ?&gt;
+&lt;ul class=&quot;tags&quot;&gt;
+	&lt;?php foreach ( $tags_terms as $tags_term ) : ?&gt;
+	&lt;li class=&quot;tags_item&quot;&gt;&lt;?php echo esc_html( $tags_term-&gt;name ); ?&gt;&lt;/li&gt;
+	&lt;?php endforeach; ?&gt;
+&lt;/ul&gt;
+&lt;?php endif; ?&gt;</code></pre>
+        </div>
+      </article>
+      <article class="code-case">
+        <h3 class="code-case__title">パンくずリストを、配列を渡すだけの共通パーツにする</h3>
+        <dl class="code-case__points">
+          <dt>悩み</dt><dd>下層ページごとにパンくずのHTMLを書くと、クラス名や現在地の扱いが少しずつずれていきます。</dd>
+          <dt>工夫</dt><dd>表示する項目を配列で受け取り、url を省略した項目を「現在地」として aria-current を付けます。ラベルが空の項目は飛ばし、項目が1つもなければ何も出しません。</dd>
+        </dl>
+        <div class="code-case__code">
+          <p class="code-case__lang">PHP</p>
+          <pre tabindex="0"><code>/*
+ * 使い方
+ *   get_template_part( &#39;inc&#39;, &#39;breadcrumb&#39;, array(
+ *     &#39;items&#39; =&gt; array(
+ *       array( &#39;label&#39; =&gt; &#39;TOP&#39;,      &#39;url&#39; =&gt; home_url( &#39;/&#39; ) ),
+ *       array( &#39;label&#39; =&gt; &#39;人材募集&#39;, &#39;url&#39; =&gt; home_url( &#39;/recruit/&#39; ) ),
+ *       array( &#39;label&#39; =&gt; &#39;インタビュー&#39; ), // url を省略した項目が現在地になる
+ *     ),
+ *   ) );
+ */
+$crumb_items = ( isset( $args[&#39;items&#39;] ) &amp;&amp; is_array( $args[&#39;items&#39;] ) ) ? $args[&#39;items&#39;] : array();
+if ( ! $crumb_items ) {
+	return;
+}
+?&gt;
+&lt;nav class=&quot;crumb_wrap&quot; aria-label=&quot;パンくず&quot;&gt;
+	&lt;ol class=&quot;crumb&quot;&gt;
+		&lt;?php foreach ( $crumb_items as $crumb_item ) :
+			$crumb_label = isset( $crumb_item[&#39;label&#39;] ) ? $crumb_item[&#39;label&#39;] : &#39;&#39;;
+			$crumb_url   = isset( $crumb_item[&#39;url&#39;] ) ? $crumb_item[&#39;url&#39;] : &#39;&#39;;
+			if ( &#39;&#39; === $crumb_label ) {
+				continue;
+			}
+			?&gt;
+			&lt;li class=&quot;crumb_item&quot;&lt;?php echo ( &#39;&#39; === $crumb_url ) ? &#39; aria-current=&quot;page&quot;&#39; : &#39;&#39;; ?&gt;&gt;
+				&lt;?php if ( &#39;&#39; !== $crumb_url ) : ?&gt;
+					&lt;a href=&quot;&lt;?php echo esc_url( $crumb_url ); ?&gt;&quot;&gt;&lt;?php echo esc_html( $crumb_label ); ?&gt;&lt;/a&gt;
+				&lt;?php else : ?&gt;
+					&lt;?php echo esc_html( $crumb_label ); ?&gt;
+				&lt;?php endif; ?&gt;
+			&lt;/li&gt;
+		&lt;?php endforeach; ?&gt;
+	&lt;/ol&gt;
+&lt;/nav&gt;</code></pre>
+        </div>
+      </article>
       </div>
       </div>
     </section>

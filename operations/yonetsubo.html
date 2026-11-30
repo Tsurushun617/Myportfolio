@@ -44,6 +44,17 @@
   </header>
 
   <main id="main">
+
+    <section class="page-hero">
+      <div class="wrap">
+        <a class="back-link" href="../operations.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> 運用実績一覧へ</a>
+        <h1 class="detail__title">ヨネツボ名古屋行政書士事務所</h1>
+        <div class="detail__meta">
+          <span class="badge badge--cat">運用</span>
+          <span class="badge badge--role">単独</span>
+        </div>
+      </div>
+    </section>
     <section class="section">
       <div class="wrap" data-operation-detail>
       <div class="detail">
@@ -63,6 +74,64 @@
           </dl>
           
         </div>
+      </div>
+      <div class="code-cases">
+        <h2 class="code-cases__title" id="code-cases-title">コードと設計の工夫</h2>
+        <p class="code-cases__note">実際に書いたコードの抜粋です。掲載にあたり、関数名やページ名、一部のコメントを匿名化しています。</p>
+        
+      <article class="code-case">
+        <h3 class="code-case__title">YouTube動画を、画面に近づいたときだけ読み込む</h3>
+        <dl class="code-case__points">
+          <dt>悩み</dt><dd>1つのページに複数のYouTube動画を埋め込んでおり、ページを開いた時点ですべての動画の読み込みが始まって、表示が重くなっていました。</dd>
+          <dt>工夫</dt><dd>動画のURLをいったん別の属性に退避し、画面の200px手前まで来たときに読み込ませるようにしました。読み込んだ動画は監視の対象から外しています。</dd>
+        </dl>
+        <div class="code-case__code">
+          <p class="code-case__lang">JavaScript</p>
+          <pre tabindex="0"><code>//YouTube動画の読み込み速度アップ
+document.addEventListener(&quot;DOMContentLoaded&quot;, function () {
+  let iframes = document.querySelectorAll(&quot;iframe.youtube-lazyload&quot;);
+  const loadIframe = (iframe) =&gt; {
+    iframe.src = iframe.getAttribute(&quot;data-src&quot;);
+    iframe.removeAttribute(&quot;data-src&quot;); // 不要になった属性を削除
+  };
+  const observer = new IntersectionObserver(
+    (entries, observer) =&gt; {
+      entries.forEach((entry) =&gt; {
+        if (entry.isIntersecting) {
+          // 画面内に入ったら
+          loadIframe(entry.target);
+          observer.unobserve(entry.target);
+        }
+      });
+    },
+    { rootMargin: &quot;200px&quot; }
+  ); // 200px手前で読み込む
+  iframes.forEach((iframe) =&gt; observer.observe(iframe));
+});</code></pre>
+        </div>
+      </article>
+      <article class="code-case">
+        <h3 class="code-case__title">スマートフォンでだけ画像が出ない不具合を、WordPress本体の処理までたどって直す</h3>
+        <dl class="code-case__points">
+          <dt>悩み</dt><dd>費用ページの画像が、パソコンでは表示されるのに、スマートフォンでだけ表示されませんでした。</dd>
+          <dt>工夫</dt><dd>スマートフォン用の画像のURLに書いたショートコードが展開されず、存在しないパスになっていたのが原因でした。WordPressは属性の中のショートコードを、許可された要素のときだけ展開します。picture と source は許可されていないため、そのまま出力されていました（wp-includes/shortcodes.php で確認）。ショートコードを使わないパスに直し、切り替えの幅もテーマのCSS・JavaScriptと同じ750pxにそろえています。</dd>
+        </dl>
+        <div class="code-case__code">
+          <p class="code-case__lang">HTML（修正前 → 修正後）</p>
+          <pre tabindex="0"><code>&lt;!-- 修正前：source の srcset に書いたショートコードが展開されず、SPだけ404 --&gt;
+&lt;picture&gt;
+  &lt;source srcset=&quot;[hurl]/wp-content/uploads/2022/06/fee_sp.png&quot; media=&quot;(max-width:767px)&quot; /&gt;
+  &lt;img src=&quot;[hurl]/wp-content/themes/theme/images/module/fee_pc.png&quot; class=&quot;switch&quot; alt=&quot;&quot;
+    style=&quot;visibility: visible;&quot;&gt;
+&lt;/picture&gt;
+
+&lt;!-- 修正後：ショートコードを使わないパスにし、切替幅をテーマ全体の750pxにそろえる --&gt;
+&lt;picture&gt;
+  &lt;source srcset=&quot;/wp-content/uploads/2022/06/fee_sp.png&quot; media=&quot;(max-width:750px)&quot; /&gt;
+  &lt;img src=&quot;[theme]/images/module/fee_pc.png&quot; alt=&quot;&quot;&gt;
+&lt;/picture&gt;</code></pre>
+        </div>
+      </article>
       </div>
       </div>
     </section>

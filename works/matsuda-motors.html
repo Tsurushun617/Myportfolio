@@ -44,6 +44,17 @@
   </header>
 
   <main id="main">
+
+    <section class="page-hero">
+      <div class="wrap">
+        <a class="back-link" href="../works.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> 制作物一覧へ</a>
+        <h1 class="detail__title">松田自動車整備工場</h1>
+        <div class="detail__meta">
+          <span class="badge badge--cat">Webサイト</span>
+          <span class="badge badge--role">単独制作</span>
+        </div>
+      </div>
+    </section>
     <section class="section">
       <div class="wrap" data-work-detail>
       <div class="detail">
@@ -62,6 +73,179 @@
           </dl>
           
         </div>
+      </div>
+      <div class="code-cases">
+        <h2 class="code-cases__title" id="code-cases-title">コードと設計の工夫</h2>
+        <p class="code-cases__note">実際に書いたコードの抜粋です。掲載にあたり、関数名やページ名、一部のコメントを匿名化しています。</p>
+        
+      <article class="code-case">
+        <h3 class="code-case__title">本文の見出しに、デザイン用のクラスと囲みを自動で付ける</h3>
+        <dl class="code-case__points">
+          <dt>悩み</dt><dd>担当者が管理画面で記事を書くとき、見出しにクラス名を手で書いてもらうのは現実的ではありません。書き忘れると、デザインが崩れます。</dd>
+          <dt>工夫</dt><dd>本文を出力する直前に、見出しタグへクラスを自動で付けるようにしました。担当者はエディタで見出しを選ぶだけです。すでにクラスがある見出しには、追記する形にしています。</dd>
+        </dl>
+        <div class="code-case__code">
+          <p class="code-case__lang">PHP</p>
+          <pre tabindex="0"><code>/**
+ * 本文内のh2〜h6タグに指定クラスを自動付与
+ * h2タグをhgroupで囲む
+ */
+function add_heading_class_to_content($content) {
+  $replacements = [
+    &#39;h2&#39; =&gt; &#39;h2default&#39;,
+    &#39;h3&#39; =&gt; &#39;h3second&#39;,
+    &#39;h4&#39; =&gt; &#39;h4default&#39;,
+    &#39;h5&#39; =&gt; &#39;h5default&#39;,
+    &#39;h6&#39; =&gt; &#39;h6default&#39;,
+  ];
+
+  // h2タグをhgroupで囲む処理
+  $content = preg_replace_callback(
+    &#39;/&lt;h2([^&gt;]*)&gt;(.*?)&lt;\/h2&gt;/is&#39;,
+    function($matches) {
+      $h2_attributes = $matches[1];
+      $h2_content = $matches[2];
+
+      // h2タグにクラスを付与
+      if (strpos($h2_attributes, &#39;class=&#39;) !== false) {
+        $h2_tag = preg_replace(&#39;/class=[&quot;\\\&#39;]([^&quot;\\\&#39;]*)[&quot;\\\&#39;]/&#39;, &#39;class=&quot;$1 h2default&quot;&#39;, &#39;&lt;h2&#39;.$h2_attributes.&#39;&gt;&#39;);
+      } else {
+        $h2_tag = &#39;&lt;h2 class=&quot;h2default&quot;&#39;.$h2_attributes.&#39;&gt;&#39;;
+      }
+
+      // hgroupで囲む
+      return &#39;&lt;hgroup class=&quot;hgroup&quot;&gt;&#39;.$h2_tag.$h2_content.&#39;&lt;/h2&gt;&lt;/hgroup&gt;&#39;;
+    },
+    $content
+  );
+
+  // h3〜h6タグのクラス付与
+  foreach ($replacements as $tag =&gt; $class) {
+    if ($tag === &#39;h2&#39;) continue; // h2は既に処理済み
+    $content = preg_replace_callback(
+      &#39;/&lt;&#39;.$tag.&#39;([^&gt;]*)&gt;/i&#39;,
+      function($matches) use ($class, $tag) {
+        if (strpos($matches[1], &#39;class=&#39;) !== false) {
+          // すでにclassがある場合はクラス名を追記
+          return preg_replace(&#39;/class=[&quot;\\\&#39;]([^&quot;\\\&#39;]*)[&quot;\\\&#39;]/&#39;, &#39;class=&quot;$1 &#39;.$class.&#39;&quot;&#39;, &#39;&lt;&#39;.$tag.$matches[1].&#39;&gt;&#39;);
+        } else {
+          // classがなければ新規で付与
+          return &#39;&lt;&#39;.$tag.&#39; class=&quot;&#39;.$class.&#39;&quot;&#39;.$matches[1].&#39;&gt;&#39;;
+        }
+      },
+      $content
+    );
+  }
+  return $content;
+}
+add_filter(&#39;the_content&#39;, &#39;add_heading_class_to_content&#39;);</code></pre>
+        </div>
+      </article>
+      <article class="code-case">
+        <h3 class="code-case__title">画像を、短い書き方で本文に入れられるようにする</h3>
+        <dl class="code-case__points">
+          <dt>悩み</dt><dd>固定ページの本文に画像のURLを直接書くと、テスト環境と本番でパスが変わったときに画像が切れます。URLが長く、担当者には書きにくいという問題もありました。</dd>
+          <dt>工夫</dt><dd>ファイル名と説明文を書くだけで画像タグを出すショートコードにしました。保存場所はテーマ側で組み立てるので、環境が変わっても切れません。使い方は、非エンジニアの担当者にも読める言葉でコメントに書いています。</dd>
+        </dl>
+        <div class="code-case__code">
+          <p class="code-case__lang">PHP</p>
+          <pre tabindex="0"><code>// テーマ画像出力用ショートコード（汎用版）
+// [themeimg file=&quot;パス/ファイル名.jpg&quot; alt=&quot;説明&quot;] のように使うと、
+// テーマの images フォルダ内の好きな場所の画像を簡単に表示できる仕組みです。
+// たとえば [themeimg file=&quot;service/photo1.jpg&quot; alt=&quot;作業中の写真&quot;] と書くと、
+// &lt;img src=&quot;.../images/service/photo1.jpg&quot; alt=&quot;作業中の写真&quot;&gt; という画像タグが自動で作られます。
+function shortcode_themeimg($atts) {
+    // ショートコードで指定された値を受け取る。なければ空文字になる。
+    $a = shortcode_atts([
+        &#39;file&#39; =&gt; &#39;&#39;,      // imagesフォルダからのパス（例: service/photo1.jpg）
+        &#39;alt&#39; =&gt; &#39;&#39;,       // 画像の説明文（alt属性）
+        &#39;class&#39; =&gt; &#39;&#39;,     // 画像に付けるクラス名（任意）
+        &#39;width&#39; =&gt; &#39;&#39;,     // 画像の幅（任意）
+        &#39;height&#39; =&gt; &#39;&#39;     // 画像の高さ（任意）
+    ], $atts);
+
+    // ファイル名が指定されていなければ何も表示しない
+    if (empty($a[&#39;file&#39;])) return &#39;&#39;;
+
+    // 画像のURLを作る（テーマのimages/の中を自動で探す）
+    $src = get_template_directory_uri() . &#39;/images/&#39; . ltrim($a[&#39;file&#39;], &#39;/&#39;);
+    $alt = esc_attr($a[&#39;alt&#39;]);
+    $class = $a[&#39;class&#39;] ? &#39; class=&quot;&#39; . esc_attr($a[&#39;class&#39;]) . &#39;&quot;&#39; : &#39;&#39;;
+    $width = $a[&#39;width&#39;] ? &#39; width=&quot;&#39; . esc_attr($a[&#39;width&#39;]) . &#39;&quot;&#39; : &#39;&#39;;
+    $height = $a[&#39;height&#39;] ? &#39; height=&quot;&#39; . esc_attr($a[&#39;height&#39;]) . &#39;&quot;&#39; : &#39;&#39;;
+
+    // 完成した&lt;img&gt;タグを返す
+    return &#39;&lt;img src=&quot;&#39; . esc_url($src) . &#39;&quot;&#39; . $class . $width . $height . &#39; alt=&quot;&#39; . $alt . &#39;&quot; /&gt;&#39;;
+}
+add_shortcode(&#39;themeimg&#39;, &#39;shortcode_themeimg&#39;);</code></pre>
+        </div>
+      </article>
+      <article class="code-case">
+        <h3 class="code-case__title">作業実績を、親カテゴリ→子カテゴリの二段で自動表示する</h3>
+        <dl class="code-case__points">
+          <dt>悩み</dt><dd>作業内容のカテゴリは親と子の二段になっており、カテゴリが増えるたびにリンク一覧を手で直すと、直し忘れや並び順のずれが起きます。</dd>
+          <dt>工夫</dt><dd>カスタムタクソノミーの親ターム（parent=0）を順番どおりに取り出し、親ごとに子タームを取得してリンクにします。並び順は管理画面で決めた term_order に従います。タームの名前とURLは esc_html と esc_url で出力します。</dd>
+        </dl>
+        <div class="code-case__code">
+          <p class="code-case__lang">PHP</p>
+          <pre tabindex="0"><code>&lt;?php
+$taxonomy = &#39;works_cat&#39;;
+$taxonomy_obj = get_taxonomy($taxonomy);
+$taxonomy_label = $taxonomy_obj ? $taxonomy_obj-&gt;labels-&gt;name : &#39;作業内容から探す&#39;;
+?&gt;
+&lt;hgroup class=&quot;hgroup&quot;&gt;
+  &lt;h2 class=&quot;h2default&quot;&gt;&lt;?php echo esc_html($taxonomy_label); ?&gt;&lt;/h2&gt;
+&lt;/hgroup&gt;
+&lt;?php
+// 親ターム（parent=0）を取得
+$parent_terms = get_terms([
+  &#39;taxonomy&#39; =&gt; $taxonomy,
+  &#39;parent&#39; =&gt; 0,
+  &#39;hide_empty&#39; =&gt; false,
+  &#39;orderby&#39; =&gt; &#39;term_order&#39;,
+  &#39;order&#39; =&gt; &#39;ASC&#39;,
+]);
+if (!empty($parent_terms) &amp;&amp; !is_wp_error($parent_terms)) :
+  foreach ($parent_terms as $parent_term) :
+    // 子タームを取得
+    $child_terms = get_terms([
+      &#39;taxonomy&#39; =&gt; $taxonomy,
+      &#39;parent&#39; =&gt; $parent_term-&gt;term_id,
+      &#39;hide_empty&#39; =&gt; false,
+      &#39;orderby&#39; =&gt; &#39;term_order&#39;,
+      &#39;order&#39; =&gt; &#39;ASC&#39;,
+    ]);
+    echo &#39;&lt;h3 class=&quot;h3second h3default&quot;&gt;&#39; . esc_html($parent_term-&gt;name) . &#39;&lt;/h3&gt;&#39;;
+    if (!empty($child_terms) &amp;&amp; !is_wp_error($child_terms)) :
+      echo &#39;&lt;ul class=&quot;category-list mb3em&quot;&gt;&#39;;
+      foreach ($child_terms as $child_term) :
+        $term_link = get_term_link($child_term);
+        echo &#39;&lt;li class=&quot;category-item&quot;&gt;&lt;a href=&quot;&#39; . esc_url($term_link) . &#39;&quot;&gt;&#39; . esc_html($child_term-&gt;name) . &#39;&lt;/a&gt;&lt;/li&gt;&#39;;
+      endforeach;
+      echo &#39;&lt;/ul&gt;&#39;;
+    endif;
+  endforeach;
+endif;
+?&gt;</code></pre>
+        </div>
+      </article>
+      <article class="code-case">
+        <h3 class="code-case__title">個別ページが不要なカスタム投稿を、一覧へ振り分ける</h3>
+        <dl class="code-case__points">
+          <dt>悩み</dt><dd>社員紹介は一覧ページだけで見せる設計でしたが、個別ページのURLを直接開くと、中身のないページが表示されてしまいます。</dd>
+          <dt>工夫</dt><dd>template_redirect で、社員紹介の個別ページが開かれたときだけ一覧ページへリダイレクトします。テンプレートを作らずに済み、検索から個別URLに入られても一覧へ戻せます。</dd>
+        </dl>
+        <div class="code-case__code">
+          <p class="code-case__lang">PHP</p>
+          <pre tabindex="0"><code>// 社員紹介（member）の個別ページを一覧ページにリダイレクト
+add_action(&#39;template_redirect&#39;, function() {
+  if (is_singular(&#39;member&#39;)) { // &#39;member&#39;はカスタム投稿タイプのスラッグ
+    wp_redirect(get_post_type_archive_link(&#39;member&#39;));
+    exit;
+  }
+});</code></pre>
+        </div>
+      </article>
       </div>
       </div>
     </section>

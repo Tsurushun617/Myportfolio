@@ -95,12 +95,16 @@
   function detailHeadHTML(item, opts) {
     const o = opts || {};
     return `
+    <section class="page-hero">
+      <div class="wrap">
         <a class="back-link" href="${esc(o.backHref)}">${ICON.back} ${esc(o.backLabel)}</a>
         <h1 class="detail__title">${esc(item.title)}</h1>
         <div class="detail__meta">
           <span class="badge badge--cat">${esc(item.catLabel)}</span>
           <span class="badge badge--role">${esc(item.role)}</span>
-        </div>`;
+        </div>
+      </div>
+    </section>`;
   }
 
   /* ---------- 詳細：画像 ---------- */
@@ -119,7 +123,9 @@
   /* ---------- 制作物の詳細（本文） ---------- */
   function workDetailHTML(w, opts) {
     const base = (opts && opts.base) || "";
-    return `
+    return `${detailHeadHTML(w, { backHref: base + "works.html", backLabel: "制作物一覧へ" })}
+    <section class="section">
+      <div class="wrap" data-work-detail>
       <div class="detail">
         ${visualHTML(w, base)}
         <div>
@@ -132,7 +138,9 @@
           </dl>
           ${effortHTML(w.effort)}
         </div>
-      </div>`;
+      </div>${codeHTML(w.code)}
+      </div>
+    </section>`;
   }
 
   /* ---------- 運用実績の詳細（本文） ---------- */
@@ -142,7 +150,9 @@
     const workLink = item.workId
       ? `<p class="detail__note"><a href="${esc(base)}works/${encodeURIComponent(item.workId)}.html">新規制作時の実績</a>は制作物一覧に掲載しています。</p>`
       : "";
-    return `
+    return `${detailHeadHTML(item, { backHref: base + "operations.html", backLabel: "運用実績一覧へ" })}
+    <section class="section">
+      <div class="wrap" data-operation-detail>
       <div class="detail">
         ${visualHTML(item, base)}
         <div>
@@ -156,7 +166,9 @@
           </dl>
           ${workLink}
         </div>
-      </div>`;
+      </div>${codeHTML(item.code)}
+      </div>
+    </section>`;
   }
 
   return { esc, ICON, cardHTML, effortHTML, codeHTML, detailHeadHTML, workDetailHTML, operationDetailHTML };

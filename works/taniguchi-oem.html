@@ -44,6 +44,17 @@
   </header>
 
   <main id="main">
+
+    <section class="page-hero">
+      <div class="wrap">
+        <a class="back-link" href="../works.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> 制作物一覧へ</a>
+        <h1 class="detail__title">ライオン靴クリーム OEMページ</h1>
+        <div class="detail__meta">
+          <span class="badge badge--cat">LP</span>
+          <span class="badge badge--role">単独制作</span>
+        </div>
+      </div>
+    </section>
     <section class="section">
       <div class="wrap" data-work-detail>
       <div class="detail">
@@ -62,6 +73,99 @@
           </dl>
           
         </div>
+      </div>
+      <div class="code-cases">
+        <h2 class="code-cases__title" id="code-cases-title">コードと設計の工夫</h2>
+        <p class="code-cases__note">実際に書いたコードの抜粋です。掲載にあたり、関数名やページ名、一部のコメントを匿名化しています。</p>
+        
+      <article class="code-case">
+        <h3 class="code-case__title">Shopifyのブログ記事を、ページに最新3件だけ出す</h3>
+        <dl class="code-case__points">
+          <dt>悩み</dt><dd>OEMページは独立したページのため、コラムの最新記事を出すには、記事のタグ・日付・画像を自分で組む必要がありました。</dd>
+          <dt>工夫</dt><dd>ブログのハンドルから記事を3件だけ取り出します。タグは先頭の1つだけ、アイキャッチ画像がない記事はダミー画像に差し替え、記事が1件もないときは else の側で案内文を出します。日付は datetime 属性にも入れています。</dd>
+        </dl>
+        <div class="code-case__code">
+          <p class="code-case__lang">Liquid</p>
+          <pre tabindex="0"><code>{% assign oem_blog = blogs[&#39;column&#39;] %}
+{% for article in oem_blog.articles limit: 3 %}
+  &lt;li class=&quot;article-item&quot;&gt;
+    &lt;a href=&quot;{{ article.url }}&quot; class=&quot;article-link&quot;&gt;
+      &lt;h3 class=&quot;article-title&quot;&gt;{{ article.title }}&lt;/h3&gt;
+      &lt;div class=&quot;article-datebox&quot;&gt;
+        {% if article.tags.size &gt; 0 %}
+          &lt;span class=&quot;article-tag&quot;&gt;{{ article.tags | first }}&lt;/span&gt;
+        {% endif %}
+        &lt;time class=&quot;article-date&quot; datetime=&quot;{{ article.published_at | date: &#39;%Y-%m-%d&#39; }}&quot;&gt;
+          {{ article.published_at | date: &#39;%Y/%m/%d&#39; }}
+        &lt;/time&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;imgbox&quot;&gt;
+        {% if article.image %}
+          &lt;img src=&quot;{{ article.image | image_url: width: 600 }}&quot; alt=&quot;{{ article.image.alt | escape }}&quot;&gt;
+        {% else %}
+          &lt;img src=&quot;{{ &#39;dummy.png&#39; | asset_url }}&quot; alt=&quot;{{ article.title | escape }}&quot;&gt;
+        {% endif %}
+      &lt;/div&gt;
+    &lt;/a&gt;
+  &lt;/li&gt;
+{% else %}
+  {% comment %}記事がない場合{% endcomment %}
+  &lt;li class=&quot;article-item&quot;&gt;
+    &lt;p class=&quot;article-link center&quot;&gt;記事がまだ公開されていません。&lt;/p&gt;
+  &lt;/li&gt;
+{% endfor %}</code></pre>
+        </div>
+      </article>
+      <article class="code-case">
+        <h3 class="code-case__title">「よくある質問」を、JavaScriptなしの開閉にする</h3>
+        <dl class="code-case__points">
+          <dt>悩み</dt><dd>質問が9件あり、すべて開いたままだとページが長くなり、必要な答えを探しにくくなります。</dd>
+          <dt>工夫</dt><dd>HTMLの details と summary だけで開閉を作りました。JavaScriptを足さないため読み込みが軽く、キーボード操作や読み上げにもそのまま対応します。質問の追加は、1ブロックを複製するだけです。</dd>
+        </dl>
+        <div class="code-case__code">
+          <p class="code-case__lang">HTML</p>
+          <pre tabindex="0"><code>&lt;div class=&quot;faq-box&quot;&gt;
+  &lt;details class=&quot;details&quot;&gt;
+    &lt;summary class=&quot;question&quot;&gt;最小ロットや納期はどのくらいですか？&lt;/summary&gt;
+    &lt;p class=&quot;answer&quot;&gt;最小100個から対応しております。…&lt;/p&gt;
+  &lt;/details&gt;
+  &lt;details class=&quot;details&quot;&gt;
+    &lt;summary class=&quot;question&quot;&gt;光沢や香りなど、仕上がりのカスタマイズは可能ですか？&lt;/summary&gt;
+    &lt;p class=&quot;answer&quot;&gt;ご要望を伺い、配合に反映のうえ試作品を製造いたします。&lt;/p&gt;
+  &lt;/details&gt;
+  &lt;!-- 以降、同じ構造で9件 --&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+      </article>
+      <article class="code-case">
+        <h3 class="code-case__title">問い合わせボタンを、ページの途中から出して追従させる</h3>
+        <dl class="code-case__points">
+          <dt>悩み</dt><dd>ページを開いた直後から問い合わせボタンを出すと、最初に見せたい内容の邪魔になっていました。</dd>
+          <dt>工夫</dt><dd>ページの途中に目印の要素を置き、それが画面に入ったときに初めてボタンを表示します。目印の要素がないページでは何もしないようにして、エラーを防いでいます。</dd>
+        </dl>
+        <div class="code-case__code">
+          <p class="code-case__lang">JavaScript</p>
+          <pre tabindex="0"><code>document.addEventListener(&#39;DOMContentLoaded&#39;, function () {
+  const trigger = document.getElementById(&#39;js-contact-trigger&#39;);
+  const contactButton = document.querySelector(&#39;.contact-button&#39;);
+
+  if (!trigger || !contactButton) return;
+
+  const observer = new IntersectionObserver(
+    function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          contactButton.classList.add(&#39;is-visible&#39;);
+        }
+      });
+    },
+    { threshold: 0.1, rootMargin: &#39;0px&#39; }
+  );
+
+  observer.observe(trigger);
+});</code></pre>
+        </div>
+      </article>
       </div>
       </div>
     </section>

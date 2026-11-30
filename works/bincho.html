@@ -44,6 +44,17 @@
   </header>
 
   <main id="main">
+
+    <section class="page-hero">
+      <div class="wrap">
+        <a class="back-link" href="../works.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> 制作物一覧へ</a>
+        <h1 class="detail__title">佐藤燃料（紀州備長炭）</h1>
+        <div class="detail__meta">
+          <span class="badge badge--cat">Webサイト</span>
+          <span class="badge badge--role">チーム制作（下層ページの実装と公開後の改修を担当）</span>
+        </div>
+      </div>
+    </section>
     <section class="section">
       <div class="wrap" data-work-detail>
       <div class="detail">
@@ -62,6 +73,126 @@
           </dl>
           
         </div>
+      </div>
+      <div class="code-cases">
+        <h2 class="code-cases__title" id="code-cases-title">コードと設計の工夫</h2>
+        <p class="code-cases__note">実際に書いたコードの抜粋です。掲載にあたり、関数名やページ名、一部のコメントを匿名化しています。</p>
+        
+      <article class="code-case">
+        <h3 class="code-case__title">スマホの「戻る」でページの先頭に戻ってしまう不具合を、履歴から原因を突き止めて直す</h3>
+        <dl class="code-case__points">
+          <dt>悩み</dt><dd>スマートフォンで商品の「詳しくみる」を押してから「戻る」を押すと、見ていた位置ではなく、毎回ページの一番上が表示されていました。パソコンでは起きませんでした。</dd>
+          <dt>工夫</dt><dd>スマートフォンの「戻る」はページを保存した状態から復元する（bfcache）ため、そのときだけ強制リロードする処理が動き、ブラウザの位置の復元が打ち消されていました。git の履歴をたどると、この処理は2022年に別案件のベーステーマへ入ったもので、当時のフォームの都合によるものでした。今のフォームは外部サービスの埋め込みで、その前提はなくなっています。リロードをやめ、復元時はメニューの開閉状態だけを元に戻すようにしました。</dd>
+        </dl>
+        <div class="code-case__code">
+          <p class="code-case__lang">PHP / JavaScript（修正前 → 修正後）</p>
+          <pre tabindex="0"><code>&lt;!-- 修正前：復元されるたびにリロードし、スクロール位置が失われていた --&gt;
+&lt;script type=&quot;text/javascript&quot;&gt;
+  window.onpageshow = function(event) {
+    if (event.persisted) {
+      window.location.reload();
+    }
+  };
+&lt;/script&gt;
+
+&lt;!-- 修正後：リロードせず、メニューの状態だけを戻す --&gt;
+&lt;script&gt;
+  // bfcache 復元時（スマホの「戻る」など）のドロワー状態リセット
+  // ここで location.reload() をしてはいけない：リロードするとブラウザ標準の
+  // スクロール位置復元が打ち消され、戻ったときに必ず最上部が表示される
+  // NOTE: body の fixed を外す処理は必須。position:fixed のまま復元されるとスクロール不能になる
+  window.addEventListener(&#39;pageshow&#39;, function(event) {
+    if (!event.persisted) return;
+    document.querySelector(&#39;.header&#39;)?.classList.remove(&#39;active&#39;);
+    document.body.classList.remove(&#39;fixed&#39;);
+  });
+&lt;/script&gt;</code></pre>
+        </div>
+      </article>
+      <article class="code-case">
+        <h3 class="code-case__title">Sassのインデントのずれで、表の見出しが固定されていなかったのを直す</h3>
+        <dl class="code-case__points">
+          <dt>悩み</dt><dd>横にスクロールする表で、見出しを固定する指定（position: sticky）が効かず、横スクロールしたときに左の列が黒く塗られて見えていました。</dd>
+          <dt>工夫</dt><dd>Sassはインデントで入れ子を表すため、プロパティの字下げが1段浅いと、見出しのセルではなく親の要素に指定が付きます。字下げを直して指定を見出しのセルに付け、左の列の背景は半透明をやめて、テーマ色を白と混ぜた不透明な色にしました。</dd>
+        </dl>
+        <div class="code-case__code">
+          <p class="code-case__lang">Sass（修正前 → 修正後）</p>
+          <pre tabindex="0"><code>// 修正前：プロパティが thead th の中に入っておらず、親の .table-sticky に付いていた
+.table-sticky
+  +ww($break)
+    thead th
+    position: sticky
+    top: 0
+    z-index: 2
+    background-color: $color-theme
+    tbody th
+    position: sticky
+    left: 0
+    z-index: 1
+    background-color: rgba($color-theme, .2)
+
+// 修正後：見出しのセルに指定を付け、左列は不透明な色にする
+.table-sticky
+  +ww($break)
+    thead th
+      position: sticky
+      top: 0
+      z-index: 1
+      background-color: $color-theme
+    tbody th
+      left: 0
+      z-index: 1
+      background-color: mix(white, $color-theme, 80%)
+    thead th:first-child
+      z-index: 3
+      background-color: $color-theme</code></pre>
+        </div>
+      </article>
+      <article class="code-case">
+        <h3 class="code-case__title">管理画面の一覧に「更新日」の列を足し、並べ替えられるようにする</h3>
+        <dl class="code-case__points">
+          <dt>悩み</dt><dd>商品・お知らせ・ブログの一覧には公開日しかなく、どの記事を最近直したのかが管理画面から分かりませんでした。</dd>
+          <dt>工夫</dt><dd>対象の投稿タイプを配列で1か所に持ち、それぞれの一覧に「更新日」の列を公開日の右に差し込みます。列の並べ替えにも対応させました。投稿タイプを増やすときは、配列に1語足すだけです。</dd>
+        </dl>
+        <div class="code-case__code">
+          <p class="code-case__lang">PHP</p>
+          <pre tabindex="0"><code>// カスタム投稿タイプ一覧に更新日列を追加
+$theme_modified_date_post_types = array( &#39;products&#39;, &#39;news&#39;, &#39;blog&#39; );
+
+function theme_add_modified_column( $columns ) {
+  $new_columns = array();
+
+  foreach ( $columns as $key =&gt; $label ) {
+    $new_columns[ $key ] = $label;
+
+    if ( $key === &#39;date&#39; ) {
+      $new_columns[&#39;modified&#39;] = &#39;更新日&#39;;
+    }
+  }
+
+  return $new_columns;
+}
+
+function theme_show_modified_column( $column, $post_id ) {
+  if ( $column !== &#39;modified&#39; ) {
+    return;
+  }
+
+  echo esc_html( get_post_modified_time( &#39;Y年n月j日 g:i A&#39;, false, $post_id ) );
+}
+
+function theme_sortable_modified_column( $columns ) {
+  $columns[&#39;modified&#39;] = &#39;modified&#39;;
+  return $columns;
+}
+
+foreach ( $theme_modified_date_post_types as $post_type ) {
+  add_filter( &quot;manage_{$post_type}_posts_columns&quot;, &#39;theme_add_modified_column&#39; );
+  add_action( &quot;manage_{$post_type}_posts_custom_column&quot;, &#39;theme_show_modified_column&#39;, 10, 2 );
+  add_filter( &quot;manage_edit-{$post_type}_sortable_columns&quot;, &#39;theme_sortable_modified_column&#39; );
+}</code></pre>
+        </div>
+      </article>
       </div>
       </div>
     </section>

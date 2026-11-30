@@ -44,6 +44,17 @@
   </header>
 
   <main id="main">
+
+    <section class="page-hero">
+      <div class="wrap">
+        <a class="back-link" href="../works.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> 制作物一覧へ</a>
+        <h1 class="detail__title">株式会社アルセン</h1>
+        <div class="detail__meta">
+          <span class="badge badge--cat">Webサイト</span>
+          <span class="badge badge--role">単独制作</span>
+        </div>
+      </div>
+    </section>
     <section class="section">
       <div class="wrap" data-work-detail>
       <div class="detail">
@@ -82,6 +93,139 @@
         <ul class="effort__notes"><li>対象範囲：TOP・会社概要・開発ストーリー・暗所イオン触媒・OEM・よくある質問・ニュース・コラム・お問い合わせ・英語版会社概要など、公開済みの範囲。</li><li>想定工数は、ページ別のコーディング工数に、環境構築・画像処理・モジュール設計・CMS設定・公開作業・修正対応の共通作業を加えた54〜67hの中央値。</li><li>Claude Code 活用時の工数は、作業ログの稼働時間と作業日数（第1弾10日・第2弾7日の計17日）から算出。構造化データ（AIO）対応や設計ドキュメントの整備など、想定工数に含まない作業も含みます。</li></ul>
       </section>
         </div>
+      </div>
+      <div class="code-cases">
+        <h2 class="code-cases__title" id="code-cases-title">コードと設計の工夫</h2>
+        <p class="code-cases__note">実際に書いたコードの抜粋です。掲載にあたり、関数名やページ名、一部のコメントを匿名化しています。</p>
+        
+      <article class="code-case">
+        <h3 class="code-case__title">段階公開のリンクの出し分けを、配列1か所で管理する</h3>
+        <dl class="code-case__points">
+          <dt>悩み</dt><dd>サイトを段階的に公開するため、先行公開の時点ではリンク先の多くがまだ存在しません。リンクを個別にコメントアウトすると7ファイルに散らばり、公開時に戻し漏れが起きます。</dd>
+          <dt>工夫</dt><dd>公開済みページのスラッグを1つの配列にまとめ、リンクを出す側はすべてこの判定を通すようにしました。公開するときは配列に1行足すだけで、テンプレートには触りません。</dd>
+        </dl>
+        <div class="code-case__code">
+          <p class="code-case__lang">PHP</p>
+          <pre tabindex="0"><code>// 公開済み（＝リンクを出してよい）ページのスラッグ。
+// 公開する段になったら、ここに1行足す。それだけで
+// ヘッダー・フッター・CTA・本文のリンクが一斉に切り替わる。
+function theme_published_slugs(): array
+{
+  return array(
+    &#39;about&#39;,
+    &#39;contact&#39;,
+    &#39;privacy&#39;,
+    // &#39;service-a&#39;, // 次回公開
+  );
+}
+
+// そのページを公開しているか
+// 関数名に接頭辞を付けているのは、is_published のような一般的な名前が
+// 他のプラグインと衝突しうるため
+function theme_is_published(string $slug): bool
+{
+  return in_array($slug, theme_published_slugs(), true);
+}
+
+// 本文中のリンク。未公開のページなら、リンクにせず文字だけを残す
+// 沿革の文章のように、リンクが消えても文として成立する箇所で使う
+function theme_published_link(string $slug, string $text, string $class = &#39;&#39;): string
+{
+  if (!theme_is_published($slug)) {
+    return esc_html($text);
+  }
+
+  $attr = $class !== &#39;&#39; ? &#39; class=&quot;&#39; . esc_attr($class) . &#39;&quot;&#39; : &#39;&#39;;
+  return &#39;&lt;a href=&quot;&#39; . esc_url(home_url(&#39;/&#39; . $slug . &#39;/&#39;)) . &#39;&quot;&#39; . $attr . &#39;&gt;&#39; . esc_html($text) . &#39;&lt;/a&gt;&#39;;
+}</code></pre>
+        </div>
+      </article>
+      <article class="code-case">
+        <h3 class="code-case__title">よくある質問を、担当者が管理画面だけで更新できる部品にする</h3>
+        <dl class="code-case__points">
+          <dt>悩み</dt><dd>同じ質問を複数のページに載せる必要があり、ページごとに並び順も違います。テンプレートに直接書くと、質問を1つ直すたびにエンジニアの作業が発生します。</dd>
+          <dt>工夫</dt><dd>質問をカスタム投稿にし、カテゴリを渡すだけで呼び出せる共通部品にしました。担当者が触るのは質問と回答の中身だけです。ページごとの並び順は、専用のカスタムフィールドで持たせています。</dd>
+        </dl>
+        <div class="code-case__code">
+          <p class="code-case__lang">PHP</p>
+          <pre tabindex="0"><code>// よくある質問のアコーディオン（投稿タイプ faq）
+//
+// $args[&#39;cat&#39;]        : 出力するカテゴリのスラッグ
+// $args[&#39;order_meta&#39;] : ページごとの並び順を持たせるカスタムフィールド名（任意）
+//
+// FAQを載せるページが増えたときは、管理画面でカテゴリを1件足し、
+// そのページのテンプレートでこの部品を1行呼ぶだけでよい。
+//
+// 同じ質問を複数ページに出すため、1つの投稿に複数のカテゴリを付けている。
+// ところが「順序」欄（menu_order）は投稿につき1つしか持てず、
+// ページごとに別の並びにできない。そこで専用のカスタムフィールドで並びを持たせる
+$cat        = isset($args[&#39;cat&#39;]) ? $args[&#39;cat&#39;] : &#39;&#39;;
+$order_meta = isset($args[&#39;order_meta&#39;]) ? $args[&#39;order_meta&#39;] : &#39;&#39;;
+if (!$cat) {
+  return;
+}
+
+$faq_args = array(
+  &#39;post_type&#39;      =&gt; &#39;faq&#39;,
+  &#39;posts_per_page&#39; =&gt; -1,
+  &#39;order&#39;          =&gt; &#39;ASC&#39;,
+  &#39;tax_query&#39;      =&gt; array(
+    array(
+      &#39;taxonomy&#39; =&gt; &#39;faq_cat&#39;,
+      &#39;field&#39;    =&gt; &#39;slug&#39;,
+      &#39;terms&#39;    =&gt; $cat,
+    ),
+  ),
+);
+
+if ($order_meta) {
+  // ページ専用の並び順。値が入っていない投稿は末尾に回す
+  $faq_args[&#39;meta_key&#39;] = $order_meta;
+  $faq_args[&#39;orderby&#39;]  = array(&#39;meta_value_num&#39; =&gt; &#39;ASC&#39;, &#39;menu_order&#39; =&gt; &#39;ASC&#39;);
+} else {
+  // 「順序」欄で並べる。管理画面で数値を入れ替えれば表示順が変わる
+  $faq_args[&#39;orderby&#39;] = &#39;menu_order&#39;;
+}</code></pre>
+        </div>
+      </article>
+      <article class="code-case">
+        <h3 class="code-case__title">最終更新日を、投稿とテンプレートの新しいほうから自動で出す</h3>
+        <dl class="code-case__points">
+          <dt>悩み</dt><dd>固定ページの本文をテンプレートに書いている場合、テンプレートを直しても管理画面の更新日は変わりません。手で日付を書くと、直し忘れが起きます。</dd>
+          <dt>工夫</dt><dd>投稿の更新日時とテンプレートファイルの更新日時を比べ、新しいほうを出力する関数にしました。検索エンジンやAIが読めるよう、機械可読の日付も time 要素に持たせています。</dd>
+        </dl>
+        <div class="code-case__code">
+          <p class="code-case__lang">PHP</p>
+          <pre tabindex="0"><code>// $template_file : 対象テンプレートのパス。呼び出し側から __FILE__ を渡す
+// 戻り値 : Unixタイムスタンプ。どちらも取れなければ 0
+function get_last_updated_time(string $template_file = &#39;&#39;): int
+{
+  $times = array();
+
+  $post_modified = get_post_modified_time(&#39;U&#39;, true); // GMT基準
+  if ($post_modified) {
+    $times[] = (int) $post_modified;
+  }
+
+  if ($template_file !== &#39;&#39; &amp;&amp; file_exists($template_file)) {
+    $times[] = (int) filemtime($template_file);
+  }
+
+  return $times ? max($times) : 0;
+}
+
+// 最終更新日を &lt;time&gt; 要素で出力する
+// datetime 属性は機械可読用。表示用の書式とは別に持たせる
+function the_last_updated(string $template_file = &#39;&#39;, string $format = &#39;Y/m/d&#39;): void
+{
+  $time = get_last_updated_time($template_file);
+  if (!$time) {
+    return;
+  }
+  echo &#39;&lt;time datetime=&quot;&#39; . esc_attr(wp_date(&#39;Y-m-d&#39;, $time)) . &#39;&quot;&gt;&#39; . esc_html(wp_date($format, $time)) . &#39;&lt;/time&gt;&#39;;
+}</code></pre>
+        </div>
+      </article>
       </div>
       </div>
     </section>

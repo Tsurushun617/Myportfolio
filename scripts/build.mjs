@@ -182,10 +182,7 @@ for (const w of WORKS) {
       image: w.thumb ? w.thumb : OGP_DEFAULT,
       type: "article"
     },
-    body: `    <section class="section">
-      <div class="wrap" data-work-detail>${T.workDetailHTML(w, { base: "../" })}
-      </div>
-    </section>`
+    body: T.workDetailHTML(w, { base: "../" })
   }));
 }
 
@@ -201,10 +198,7 @@ for (const o of OPERATIONS) {
       image: o.thumb ? o.thumb : OGP_DEFAULT,
       type: "article"
     },
-    body: `    <section class="section">
-      <div class="wrap" data-operation-detail>${T.operationDetailHTML(o, { base: "../" })}
-      </div>
-    </section>`
+    body: T.operationDetailHTML(o, { base: "../" })
   }));
 }
 

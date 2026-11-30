@@ -44,6 +44,17 @@
   </header>
 
   <main id="main">
+
+    <section class="page-hero">
+      <div class="wrap">
+        <a class="back-link" href="../works.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> 制作物一覧へ</a>
+        <h1 class="detail__title">Cinematic</h1>
+        <div class="detail__meta">
+          <span class="badge badge--cat">Webサイト</span>
+          <span class="badge badge--role">チーム制作（一部ページと公開後の改修を担当）</span>
+        </div>
+      </div>
+    </section>
     <section class="section">
       <div class="wrap" data-work-detail>
       <div class="detail">
@@ -62,6 +73,167 @@
           </dl>
           
         </div>
+      </div>
+      <div class="code-cases">
+        <h2 class="code-cases__title" id="code-cases-title">コードと設計の工夫</h2>
+        <p class="code-cases__note">実際に書いたコードの抜粋です。掲載にあたり、関数名やページ名、一部のコメントを匿名化しています。</p>
+        
+      <article class="code-case">
+        <h3 class="code-case__title">画像のポップアップを、外部ライブラリからCSSだけの作りに置き換える</h3>
+        <dl class="code-case__points">
+          <dt>悩み</dt><dd>納品イメージの画像を開くために、ページの途中で外部のポップアップ用ライブラリと、テーマ全体ですでに読み込んでいるjQuery（別のバージョン）をもう一度読み込んでいました。1枚の画像を見せるために、読み込みが二重になっていました。</dd>
+          <dt>工夫</dt><dd>非表示のチェックボックスと label を使い、チェックが入ったときだけ CSS でモーダルを表示する作りにしました。開く・閉じるにJavaScriptは使っていません。外部ライブラリの読み込みはなくなりました。</dd>
+        </dl>
+        <div class="code-case__code">
+          <p class="code-case__lang">Liquid（修正前 → 修正後）</p>
+          <pre tabindex="0"><code>&lt;!-- 修正前：画像1枚のために、外部ライブラリとjQueryをページ内で読み込んでいた --&gt;
+&lt;link href=&quot;https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/css/lightbox.css&quot; rel=&quot;stylesheet&quot;&gt;
+&lt;script src=&quot;https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js&quot; defer&gt;&lt;/script&gt;
+&lt;script src=&quot;https://cdnjs.cloudflare.com/ajax/libs/lightbox2/2.11.4/js/lightbox.min.js&quot; defer&gt;&lt;/script&gt;
+&lt;a href=&quot;{{ &#39;thumbnail.png&#39; | asset_url }}&quot; data-lightbox=&quot;group&quot; class=&quot;linkbox spNone&quot;&gt;
+  納品イメージはこちら
+&lt;/a&gt;
+
+&lt;!-- 修正後：チェックボックスの状態だけで開閉する --&gt;
+&lt;input type=&quot;checkbox&quot; id=&quot;modal-toggle&quot; class=&quot;modal-toggle&quot;&gt;
+&lt;label for=&quot;modal-toggle&quot; class=&quot;linkbox&quot;&gt;納品イメージはこちら&lt;/label&gt;
+&lt;div class=&quot;modal&quot;&gt;
+  &lt;div class=&quot;modal-content&quot;&gt;
+    &lt;label for=&quot;modal-toggle&quot; class=&quot;modal-close&quot;&gt;&amp;times;&lt;/label&gt;
+    &lt;h2 class=&quot;h2default&quot;&gt;データ納品イメージ&lt;/h2&gt;
+    &lt;div class=&quot;modal-body&quot;&gt;
+      &lt;img src=&quot;{{ &#39;legal_modal.png&#39; | asset_url }}&quot; alt=&quot;データ納品イメージ&quot;&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+
+// Sass：チェックが入ったときだけ表示する
+input.modal-toggle
+  display: none
+.modal
+  position: fixed
+  inset: 0
+  background: rgba(0, 0, 0, 0.8)
+  opacity: 0
+  visibility: hidden
+  transition: all 0.3s ease
+  .modal-toggle:checked ~ &amp;
+    opacity: 1
+    visibility: visible</code></pre>
+        </div>
+      </article>
+      <article class="code-case">
+        <h3 class="code-case__title">モーダルの外側を押したら閉じる</h3>
+        <dl class="code-case__points">
+          <dt>悩み</dt><dd>CSSだけの作りでは、閉じるボタン（×）を押す以外にモーダルを閉じる方法がありませんでした。</dd>
+          <dt>工夫</dt><dd>背景を押したときだけ、チェックボックスを外して閉じる処理を足しました。押した場所が画像などの中身の中なら何もしません。開閉の状態はチェックボックスが持ったままなので、CSSの作りは変えていません。</dd>
+        </dl>
+        <div class="code-case__code">
+          <p class="code-case__lang">JavaScript</p>
+          <pre tabindex="0"><code>// モーダルウィンドウの制御
+document.addEventListener(&#39;DOMContentLoaded&#39;, function() {
+  const modalToggles = document.querySelectorAll(&#39;.modal-toggle&#39;);
+
+  modalToggles.forEach(function(toggle) {
+    const modal = toggle.nextElementSibling.nextElementSibling; // .modal要素
+
+    // モーダルの背景部分をクリックした時の処理
+    modal.addEventListener(&#39;click&#39;, function(e) {
+      // モーダルコンテンツ部分（.modal-content）をクリックした場合は何もしない
+      if (e.target.closest(&#39;.modal-content&#39;)) {
+        return;
+      }
+      // 背景部分をクリックした場合はモーダルを閉じる
+      toggle.checked = false;
+    });
+  });
+});</code></pre>
+        </div>
+      </article>
+      <article class="code-case">
+        <h3 class="code-case__title">自動再生の動画に、再生・停止ボタンを付ける</h3>
+        <dl class="code-case__points">
+          <dt>悩み</dt><dd>トップのメインビジュアルの動画は自動でくり返し再生され、見る人が止める手段がありませんでした。</dd>
+          <dt>工夫</dt><dd>再生・停止を切り替えるボタンを置き、ボタンの読み上げ名（aria-label）を「次に起きること」に合わせて書き換えます。ボタン以外の理由で動画が止まったときも、動画の play / pause イベントを監視してボタンの状態をそろえます。見た目の切り替えは data-video-state を手がかりに CSS で行います。</dd>
+        </dl>
+        <div class="code-case__code">
+          <p class="code-case__lang">Liquid / JavaScript</p>
+          <pre tabindex="0"><code>&lt;div class=&quot;mv-video-controls&quot; role=&quot;group&quot; aria-label=&quot;トップ動画の再生コントロール&quot;&gt;
+  &lt;button type=&quot;button&quot; class=&quot;mv-video-btn&quot; data-video-action=&quot;toggle&quot;
+    aria-controls=&quot;mainvisual-video&quot; aria-label=&quot;再生&quot;&gt;
+    &lt;span class=&quot;mv-video-btn__icon&quot;&gt;
+      &lt;img src=&quot;{{ &#39;icon_play-pause.svg&#39; | asset_url }}&quot; alt=&quot;&quot; aria-hidden=&quot;true&quot;&gt;
+    &lt;/span&gt;
+  &lt;/button&gt;
+&lt;/div&gt;
+&lt;script&gt;
+  (() =&gt; {
+    const root = document.getElementById(&#39;mainvisual&#39;);
+    if (!root) return;
+
+    const video = root.querySelector(&#39;#mainvisual-video&#39;);
+    const toggleBtn = root.querySelector(&#39;[data-video-action=&quot;toggle&quot;]&#39;);
+    if (!video || !toggleBtn) return;
+
+    // 動画の状態に合わせて、ボタンのラベルと状態の属性を更新
+    const updateState = () =&gt; {
+      const isPaused = video.paused;
+      // 読み上げ：次に何が起こるかをラベルに設定
+      toggleBtn.setAttribute(&#39;aria-label&#39;, isPaused ? &#39;再生&#39; : &#39;停止&#39;);
+      // スタイリング用：CSSでアイコンを切り替える
+      toggleBtn.setAttribute(&#39;data-video-state&#39;, isPaused ? &#39;paused&#39; : &#39;playing&#39;);
+    };
+
+    updateState();
+
+    // 手動操作や自動再生の停止など、動画側の変化にもボタンを同期
+    video.addEventListener(&#39;play&#39;, updateState);
+    video.addEventListener(&#39;pause&#39;, updateState);
+
+    toggleBtn.addEventListener(&#39;click&#39;, async () =&gt; {
+      try {
+        if (video.paused) {
+          await video.play();
+        } else {
+          video.pause();
+        }
+      } catch (e) {
+        console.error(&#39;[mainvisual-video] Toggle failed:&#39;, e);
+      }
+    });
+  })();
+&lt;/script&gt;</code></pre>
+        </div>
+      </article>
+      <article class="code-case">
+        <h3 class="code-case__title">「お客様の声」の記事にだけ、挙式日とお客様名を出す</h3>
+        <dl class="code-case__points">
+          <dt>悩み</dt><dd>コラムとお客様の声は同じ記事テンプレートを使っています。お客様の声にだけ必要な挙式日やお客様名を本文に手で書くと、記事ごとに書き方がばらつきます。</dd>
+          <dt>工夫</dt><dd>Shopifyのメタフィールド（記事ごとの追加項目）に挙式日とお客様名を持たせ、ブログが「お客様の声」のときだけ出力します。値が入っていない項目は表示しません。挙式日は日付の形式をテンプレート側でそろえます。</dd>
+        </dl>
+        <div class="code-case__code">
+          <p class="code-case__lang">Liquid</p>
+          <pre tabindex="0"><code>{% if blog.handle == &#39;voice&#39; %}
+&lt;!-- ▼ お客様の声のみ --&gt;
+&lt;div class=&quot;article-metafields flex&quot;&gt;
+  {% if article.metafields.custom.kyoshiki %}
+  &lt;div class=&quot;metafield-item&quot;&gt;
+    &lt;strong&gt;挙式日：&lt;/strong&gt;
+    {{ article.metafields.custom.kyoshiki | date: &quot;%Y年%m月%d日&quot; }}
+  &lt;/div&gt;
+  {% endif %}
+
+  {% if article.metafields.custom.couple_name %}
+  &lt;div class=&quot;metafield-item&quot;&gt;
+    &lt;strong&gt;お客様名：&lt;/strong&gt;
+    {{ article.metafields.custom.couple_name }}
+  &lt;/div&gt;
+  {% endif %}
+&lt;/div&gt;
+&lt;!-- ▲ お客様の声のみ --&gt;
+{% endif %}</code></pre>
+        </div>
+      </article>
       </div>
       </div>
     </section>

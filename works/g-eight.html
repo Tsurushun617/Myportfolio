@@ -44,6 +44,17 @@
   </header>
 
   <main id="main">
+
+    <section class="page-hero">
+      <div class="wrap">
+        <a class="back-link" href="../works.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> 制作物一覧へ</a>
+        <h1 class="detail__title">株式会社ジーエイト</h1>
+        <div class="detail__meta">
+          <span class="badge badge--cat">Webサイト</span>
+          <span class="badge badge--role">単独制作</span>
+        </div>
+      </div>
+    </section>
     <section class="section">
       <div class="wrap" data-work-detail>
       <div class="detail">
@@ -62,6 +73,136 @@
           </dl>
           
         </div>
+      </div>
+      <div class="code-cases">
+        <h2 class="code-cases__title" id="code-cases-title">コードと設計の工夫</h2>
+        <p class="code-cases__note">実際に書いたコードの抜粋です。掲載にあたり、関数名やページ名、一部のコメントを匿名化しています。</p>
+        
+      <article class="code-case">
+        <h3 class="code-case__title">ページ内リンクへの移動を、ライブラリなしでなめらかにする</h3>
+        <dl class="code-case__points">
+          <dt>悩み</dt><dd>他ページから「#price」のようなリンクで開くと、目的の位置へ一瞬で飛んでしまい、どこへ移動したのかが分かりにくくなっていました。</dd>
+          <dt>工夫</dt><dd>読み込み時のハッシュを取り出し、requestAnimationFrame で400msかけて移動させます。加速と減速をつける式（easeInOutQuad）だけを自前で持ち、プラグインは使っていません。</dd>
+        </dl>
+        <div class="code-case__code">
+          <p class="code-case__lang">JavaScript</p>
+          <pre tabindex="0"><code>document.addEventListener(&quot;DOMContentLoaded&quot;, () =&gt; {
+  const urlHash = location.hash;
+  if (urlHash) {
+    window.scrollTo(0, 0); // ブラウザの自動ジャンプを打ち消す
+    setTimeout(() =&gt; {
+      const target = document.querySelector(urlHash);
+      if (target) {
+        const speed = 400;
+        const start = window.scrollY;
+        const end = target.getBoundingClientRect().top + window.scrollY;
+        const startTime = performance.now();
+        const easeInOutQuad = (t) =&gt; (t &lt; 0.5 ? 2 * t * t : -1 + (4 - 2 * t) * t);
+        const step = (now) =&gt; {
+          const elapsed = now - startTime;
+          const progress = Math.min(elapsed / speed, 1);
+          window.scrollTo(0, start + (end - start) * easeInOutQuad(progress));
+          if (progress &lt; 1) requestAnimationFrame(step);
+        };
+        requestAnimationFrame(step);
+      }
+    }, 100);
+  }
+});</code></pre>
+        </div>
+      </article>
+      <article class="code-case">
+        <h3 class="code-case__title">スマホの固定メニューに、ページ最下部が隠れないようにする</h3>
+        <dl class="code-case__points">
+          <dt>悩み</dt><dd>スマートフォンでは画面下に電話・問い合わせの固定メニューが出るため、フッターの最後の行が固定メニューの裏に隠れていました。</dd>
+          <dt>工夫</dt><dd>固定メニューの高さを実測し、その分だけ body の下に余白を足します。幅が変わったときも測り直すので、画面を回転しても隠れません。750pxを超えたら余白を戻します。</dd>
+        </dl>
+        <div class="code-case__code">
+          <p class="code-case__lang">JavaScript</p>
+          <pre tabindex="0"><code>const applyFooterMargin = () =&gt; {
+  const fMenu = document.querySelector(&quot;.f_menu&quot;);
+  if (fMenu &amp;&amp; window.matchMedia(&quot;(max-width: 750px)&quot;).matches) {
+    document.body.style.marginBottom = fMenu.offsetHeight + &quot;px&quot;;
+  } else {
+    document.body.style.marginBottom = &quot;&quot;;
+  }
+};
+applyFooterMargin();
+window.addEventListener(&quot;resize&quot;, applyFooterMargin);</code></pre>
+        </div>
+      </article>
+      <article class="code-case">
+        <h3 class="code-case__title">ハンバーガーメニューを、読み上げにも対応して開閉する</h3>
+        <dl class="code-case__points">
+          <dt>悩み</dt><dd>ボタンの見た目だけを切り替えると、スクリーンリーダーを使う人には、メニューが開いているのか閉じているのかが伝わりません。</dd>
+          <dt>工夫</dt><dd>aria-expanded と aria-label を、開閉のたびに同じ処理で更新します。メニュー内のリンクを押したときはドロワーを閉じ、ドロップダウン用のリンクだけは閉じないようにしています。メニューが開いている間は body に fixed を付けて、背景のスクロールを止めます。</dd>
+        </dl>
+        <div class="code-case__code">
+          <p class="code-case__lang">JavaScript</p>
+          <pre tabindex="0"><code>document.addEventListener(&quot;DOMContentLoaded&quot;, function () {
+  const menuButton = document.getElementById(&quot;js-buttonHamburger&quot;);
+  const navMenu = document.querySelector(&quot;.gnav&quot;);
+  const body = document.body;
+
+  if (!menuButton || !navMenu) return;
+
+  function closeDrawer() {
+    menuButton.setAttribute(&quot;aria-expanded&quot;, false);
+    menuButton.setAttribute(&quot;aria-label&quot;, &quot;メニューを開く&quot;);
+    navMenu.classList.remove(&quot;active&quot;);
+    body.classList.remove(&quot;fixed&quot;, &quot;is-drawerActive&quot;);
+  }
+
+  menuButton.addEventListener(&quot;click&quot;, function () {
+    const isExpanded = menuButton.getAttribute(&quot;aria-expanded&quot;) === &quot;true&quot;;
+    const newState = !isExpanded;
+
+    menuButton.setAttribute(&quot;aria-expanded&quot;, newState);
+    navMenu.classList.toggle(&quot;active&quot;, newState);
+    body.classList.toggle(&quot;fixed&quot;, newState);
+    body.classList.toggle(&quot;is-drawerActive&quot;, newState);
+    menuButton.setAttribute(&quot;aria-label&quot;, newState ? &quot;メニューを閉じる&quot; : &quot;メニューを開く&quot;);
+  });
+
+  // メニュー内リンクを押したらドロワーを閉じる（750px以下）
+  navMenu.addEventListener(&quot;click&quot;, function (e) {
+    const link = e.target.closest(&quot;a&quot;);
+    if (!link) return;
+    if (link.id === &quot;dropdown-link&quot;) return; // ドロップダウンは閉じない
+    if (menuButton.getAttribute(&quot;aria-expanded&quot;) === &quot;true&quot;) {
+      closeDrawer();
+    }
+  });
+});</code></pre>
+        </div>
+      </article>
+      <article class="code-case">
+        <h3 class="code-case__title">セクションが画面に入ったときに、下からふわっと表示する</h3>
+        <dl class="code-case__points">
+          <dt>悩み</dt><dd>スクロールのイベントで位置を測り続けると処理が重くなり、ページ全体の動きがぎこちなくなります。</dd>
+          <dt>工夫</dt><dd>IntersectionObserver で、セクションが20%見えたときにだけ is-visible を付けます。動きそのものは CSS 側に持たせ、JavaScriptは付け外しだけにしています。</dd>
+        </dl>
+        <div class="code-case__code">
+          <p class="code-case__lang">JavaScript</p>
+          <pre tabindex="0"><code>// main内の .fade-in が画面に入ったら .is-visible を付与し、下からフワッと表示
+// 発火タイミングは threshold で調整（0.2 = 20%見えたら）
+// アニメーション内容は CSS の .fade-in.is-visible を編集する
+const fadeInSections = document.querySelectorAll(&quot;main .fade-in&quot;);
+if (fadeInSections.length &gt; 0) {
+  const fadeInObserver = new IntersectionObserver(
+    (entries) =&gt; {
+      entries.forEach((entry) =&gt; {
+        if (entry.isIntersecting) {
+          entry.target.classList.add(&quot;is-visible&quot;);
+        }
+      });
+    },
+    { threshold: 0.2 },
+  );
+  fadeInSections.forEach((section) =&gt; fadeInObserver.observe(section));
+}</code></pre>
+        </div>
+      </article>
       </div>
       </div>
     </section>

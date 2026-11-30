@@ -44,6 +44,17 @@
   </header>
 
   <main id="main">
+
+    <section class="page-hero">
+      <div class="wrap">
+        <a class="back-link" href="../works.html"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg> 制作物一覧へ</a>
+        <h1 class="detail__title">吾嬬製作所 トレー商品LP</h1>
+        <div class="detail__meta">
+          <span class="badge badge--cat">LP</span>
+          <span class="badge badge--role">単独制作（公開後の写真更新は別メンバー）</span>
+        </div>
+      </div>
+    </section>
     <section class="section">
       <div class="wrap" data-work-detail>
       <div class="detail">
@@ -62,6 +73,102 @@
           </dl>
           
         </div>
+      </div>
+      <div class="code-cases">
+        <h2 class="code-cases__title" id="code-cases-title">コードと設計の工夫</h2>
+        <p class="code-cases__note">実際に書いたコードの抜粋です。掲載にあたり、関数名やページ名、一部のコメントを匿名化しています。</p>
+        
+      <article class="code-case">
+        <h3 class="code-case__title">Safariでだけフォントが崩れる不具合を直す</h3>
+        <dl class="code-case__points">
+          <dt>悩み</dt><dd>Safariで見ると、電話番号などの太字のフォントが崩れて表示されていました。</dd>
+          <dt>工夫</dt><dd>太さを書体名に含めた「Noto Sans JP Black」を font-family に書いていたのが原因でした。書体名で太さを指定すると、環境によっては一致する書体が見つからず、別の書体に置き換わります。書体名は「Noto Sans JP」にし、太さは font-weight: 900 で指定するように分けました。</dd>
+        </dl>
+        <div class="code-case__code">
+          <p class="code-case__lang">Sass（修正前 → 修正後）</p>
+          <pre tabindex="0"><code>// 修正前：書体名に太さを含めていた
+a[href*=&quot;tel:&quot;]
+  font-size: 3vw
+  font-family: &quot;Noto Sans JP Black&quot;
+
+// 修正後：書体名と太さを分ける
+a[href*=&quot;tel:&quot;]
+  font-size: 3vw
+  font-family: &quot;Noto Sans JP&quot;
+  font-weight: 900</code></pre>
+        </div>
+      </article>
+      <article class="code-case">
+        <h3 class="code-case__title">画像で作られていた吹き出しの文章を、テキストに置き換える</h3>
+        <dl class="code-case__points">
+          <dt>悩み</dt><dd>問い合わせを促す吹き出しが、文章ごと1枚の画像になっていました。文言を直すたびに画像を作り直す必要があり、長い文章を alt に入れて補っていました。</dd>
+          <dt>工夫</dt><dd>アイコンだけを画像に残し、文章は p 要素のテキストにしました。文言の修正はHTMLの書き換えだけで済み、読み上げにも本文としてそのまま伝わります。</dd>
+        </dl>
+        <div class="code-case__code">
+          <p class="code-case__lang">PHP（修正前 → 修正後）</p>
+          <pre tabindex="0"><code>&lt;!-- 修正前：文章ごと画像。PC用とSP用の2枚を用意していた --&gt;
+&lt;div class=&quot;others-cta scroll-up&quot;&gt;
+  &lt;picture&gt;
+    &lt;source media=&quot;(max-width: 750px)&quot; srcset=&quot;[theme]/images/tray/others-cta_Sp.png&quot;&gt;
+    &lt;img src=&quot;[theme]/images/tray/others-cta.png&quot;
+      alt=&quot;「こんなのできる？」があれば、ぜひお問い合わせください！事例に掲載していない商品も多数ございます。お問い合わせいただければ、似た事例の試作品・解決事例もご紹介できます。&quot; loading=&quot;lazy&quot;&gt;
+  &lt;/picture&gt;
+&lt;/div&gt;
+
+&lt;!-- 修正後：アイコンだけ画像にし、文章はテキストにする --&gt;
+&lt;div class=&quot;others-comment scroll-up&quot;&gt;
+  &lt;div class=&quot;cta-icon01&quot;&gt;
+    &lt;img src=&quot;[theme]/images/tray/icon_flow.png&quot; alt=&quot;「こんなのできる？」&quot; loading=&quot;lazy&quot;&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;cta-icon02&quot;&gt;
+    &lt;img src=&quot;[theme]/images/tray/icon02-resize.png&quot; alt=&quot;&quot; loading=&quot;lazy&quot;&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;others-cta&quot;&gt;
+    &lt;div class=&quot;others-cta-item&quot;&gt;
+      &lt;p class=&quot;others-cta-title&quot;&gt;があれば、&lt;br class=&quot;pcNone&quot;&gt;ぜひお問い合わせください！&lt;/p&gt;
+      &lt;p class=&quot;others-cta-subtitle&quot;&gt;
+        事例に掲載していない商品も多数ございます。&lt;br class=&quot;spNone&quot;&gt;お問い合わせいただければ、似た事例の試作品・解決事例もご紹介できます。
+      &lt;/p&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+        </div>
+      </article>
+      <article class="code-case">
+        <h3 class="code-case__title">2024年に書いたスクロール演出を、今の書き方で見直す</h3>
+        <dl class="code-case__points">
+          <dt>悩み</dt><dd>このLPで2024年に書いた処理は、スクロールのたびに、スクロールを監視する処理をさらに追加で登録していました。スクロールするほど同じ処理が増え、そのたびに全要素の位置を測り直します。</dd>
+          <dt>工夫</dt><dd>今なら IntersectionObserver で、要素が画面に入ったときだけ処理します。2026年のG8では、この書き方で実装しています。下の「見直し後」は比較のために書いたもので、このLPにはまだ適用していません。</dd>
+        </dl>
+        <div class="code-case__code">
+          <p class="code-case__lang">JavaScript（2024年の実装 → 見直し後）</p>
+          <pre tabindex="0"><code>// 2024年の実装：scroll のたびに、scroll と load の処理を追加で登録していた
+window.addEventListener(&#39;scroll&#39;, function() {
+  var scrollAnimationElm = document.querySelectorAll(&#39;.scroll-up&#39;);
+  var scrollAnimationFunc = function() {
+    for (var i = 0; i &lt; scrollAnimationElm.length; i++) {
+      var triggerMargin = 80;
+      if (window.innerHeight &gt; scrollAnimationElm[i].getBoundingClientRect().top + triggerMargin) {
+        scrollAnimationElm[i].classList.add(&#39;on&#39;);
+      }
+    }
+  };
+  window.addEventListener(&#39;load&#39;, scrollAnimationFunc);
+  window.addEventListener(&#39;scroll&#39;, scrollAnimationFunc);
+});
+
+// 見直し後（未適用）：画面に入った要素にだけクラスを付け、付けたら監視をやめる
+const observer = new IntersectionObserver((entries) =&gt; {
+  entries.forEach((entry) =&gt; {
+    if (entry.isIntersecting) {
+      entry.target.classList.add(&#39;on&#39;);
+      observer.unobserve(entry.target);
+    }
+  });
+}, { rootMargin: &#39;0px 0px -80px 0px&#39; });
+document.querySelectorAll(&#39;.scroll-up&#39;).forEach((el) =&gt; observer.observe(el));</code></pre>
+        </div>
+      </article>
       </div>
       </div>
     </section>
