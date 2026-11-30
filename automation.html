@@ -6,13 +6,25 @@
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
   <title>Automation Claude Codeによる業務の自動化｜Shun Tsuruoka Portfolio</title>
   <meta name="description" content="鶴岡駿がClaude Codeを使って仕組み化したWeb制作業務の自動化について、悩みの根本原因・解決方法・成果をご紹介します。">
+  <link rel="canonical" href="https://tsurushun617.github.io/Myportfolio/automation.html">
+  <meta property="og:title" content="Automation Claude Codeによる業務の自動化｜Shun Tsuruoka Portfolio">
+  <meta property="og:description" content="鶴岡駿がClaude Codeを使って仕組み化したWeb制作業務の自動化について、悩みの根本原因・解決方法・成果をご紹介します。">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="Shun Tsuruoka Portfolio">
+  <meta property="og:url" content="https://tsurushun617.github.io/Myportfolio/automation.html">
+  <meta property="og:image" content="https://tsurushun617.github.io/Myportfolio/assets/images/ogp.png">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add("js");</script>
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
 
+  <!-- build:header -->
+  <a class="skip" href="#main">本文へ移動</a>
   <header class="site-header">
     <div class="wrap site-header__inner">
       <a class="brand" href="index.html" aria-label="トップページへ">
@@ -31,8 +43,9 @@
       </nav>
     </div>
   </header>
+<!-- /build:header -->
 
-  <main>
+  <main id="main">
     <section class="page-hero">
       <div class="wrap">
         <h1>Automation</h1>
@@ -44,8 +57,7 @@
     <section class="section section--soil">
       <div class="wrap">
         <div class="section-head reveal">
-          <span class="en">Journey</span>
-          <span class="ja">AI活用の歩み</span>
+          <h2><span class="en">Journey</span><span class="ja">AI活用の歩み</span></h2>
         </div>
         <div class="timeline reveal">
           <div class="timeline__item">
@@ -71,8 +83,7 @@
     <section class="section">
       <div class="wrap">
         <div class="section-head reveal">
-          <span class="en">Background</span>
-          <span class="ja">取り組んだ背景と課題</span>
+          <h2><span class="en">Background</span><span class="ja">取り組んだ背景と課題</span></h2>
         </div>
         <p class="profile__lead reveal">
           日々のWeb制作では、ディレクターからの修正指示の整理、Gitでのブランチ作成やプッシュ、修正前ファイルの控え、テスト環境へ上げるファイルの洗い出しなど、制作そのものではない定型作業が多く発生します。<br>
@@ -85,19 +96,15 @@
 
         <ul class="auto-issues reveal" role="list">
           <li class="auto-issue">
-            <p class="auto-issue__label">ISSUE 01</p>
             <p class="auto-issue__text">同じ指示を毎回書き直していた</p>
           </li>
           <li class="auto-issue">
-            <p class="auto-issue__label">ISSUE 02</p>
             <p class="auto-issue__text">指示していない箇所までAIが変更していた</p>
           </li>
           <li class="auto-issue">
-            <p class="auto-issue__label">ISSUE 03</p>
             <p class="auto-issue__text">控え・上げ漏れの確認が人の注意力頼みだった</p>
           </li>
           <li class="auto-issue">
-            <p class="auto-issue__label">ISSUE 04</p>
             <p class="auto-issue__text">トークンの上限にすぐ達していた</p>
           </li>
         </ul>
@@ -108,8 +115,7 @@
     <section class="section section--soft">
       <div class="wrap">
         <div class="section-head reveal">
-          <span class="en">Architecture</span>
-          <span class="ja">仕組みの全体像</span>
+          <h2><span class="en">Architecture</span><span class="ja">仕組みの全体像</span></h2>
         </div>
         <p class="profile__lead reveal">
           1つのAIにすべてを任せず、<strong>「計画と検収」と「実行」を分けています</strong>。メインのAIが依頼を解釈して作業を割り振り、<strong>結果を確認してから私に報告</strong>します。
@@ -157,18 +163,16 @@
     <section class="section">
       <div class="wrap">
         <div class="section-head reveal">
-          <span class="en">Cases</span>
-          <span class="ja">自動化した業務</span>
+          <h2><span class="en">Cases</span><span class="ja">自動化した業務</span></h2>
         </div>
         <p class="profile__lead reveal">
           自分自身やチーム、関わる人の悩みについて、その裏にある<strong>根本原因（本質的なボトルネック）</strong>を探り、解消する仕組みを考えて実行してきました。<br>
           ここでは、悩みを「悩み → 根本原因 → 解決 → 成果」の順に整理し、実際に解決してきた事例をご紹介します。
         </p>
 
-        <div class="auto-cases">
-          <article class="auto-case reveal">
-            <p class="auto-case__no">01</p>
-            <h2 class="auto-case__title">修正指示・チェック指摘の解読</h2>
+        <ol class="auto-cases">
+          <li class="auto-case reveal">
+            <h3 class="auto-case__title">修正指示・チェック指摘の解読</h3>
             <ol class="flow" role="list">
               <li class="flow__step flow__step--issue">
                 <div class="flow__head">
@@ -220,11 +224,10 @@
                 </ul>
               </li>
             </ol>
-          </article>
+          </li>
 
-          <article class="auto-case reveal">
-            <p class="auto-case__no">02</p>
-            <h2 class="auto-case__title">Git運用の型化</h2>
+          <li class="auto-case reveal">
+            <h3 class="auto-case__title">Git運用の型化</h3>
             <ol class="flow" role="list">
               <li class="flow__step flow__step--issue">
                 <div class="flow__head">
@@ -281,11 +284,10 @@
                 </ul>
               </li>
             </ol>
-          </article>
+          </li>
 
-          <article class="auto-case reveal">
-            <p class="auto-case__no">03</p>
-            <h2 class="auto-case__title">修正前ファイルの自動バックアップ</h2>
+          <li class="auto-case reveal">
+            <h3 class="auto-case__title">修正前ファイルの自動バックアップ</h3>
             <ol class="flow" role="list">
               <li class="flow__step flow__step--issue">
                 <div class="flow__head">
@@ -335,11 +337,10 @@
                 </ul>
               </li>
             </ol>
-          </article>
+          </li>
 
-          <article class="auto-case reveal">
-            <p class="auto-case__no">04</p>
-            <h2 class="auto-case__title">役割を分けたAIによる品質チェック</h2>
+          <li class="auto-case reveal">
+            <h3 class="auto-case__title">役割を分けたAIによる品質チェック</h3>
             <ol class="flow" role="list">
               <li class="flow__step flow__step--issue">
                 <div class="flow__head">
@@ -390,11 +391,10 @@
                 </ul>
               </li>
             </ol>
-          </article>
+          </li>
 
-          <article class="auto-case reveal">
-            <p class="auto-case__no">05</p>
-            <h2 class="auto-case__title">アップロード対象・人の作業の一覧化</h2>
+          <li class="auto-case reveal">
+            <h3 class="auto-case__title">アップロード対象・人の作業の一覧化</h3>
             <ol class="flow" role="list">
               <li class="flow__step flow__step--issue">
                 <div class="flow__head">
@@ -443,11 +443,10 @@
                 </ul>
               </li>
             </ol>
-          </article>
+          </li>
 
-          <article class="auto-case reveal">
-            <p class="auto-case__no">06</p>
-            <h2 class="auto-case__title">作業の中断と再開</h2>
+          <li class="auto-case reveal">
+            <h3 class="auto-case__title">作業の中断と再開</h3>
             <ol class="flow" role="list">
               <li class="flow__step flow__step--issue">
                 <div class="flow__head">
@@ -495,11 +494,10 @@
                 </ul>
               </li>
             </ol>
-          </article>
+          </li>
 
-          <article class="auto-case reveal">
-            <p class="auto-case__no">07</p>
-            <h2 class="auto-case__title">作業の難しさに合わせたモデル・エフォートの切り替え</h2>
+          <li class="auto-case reveal">
+            <h3 class="auto-case__title">作業の難しさに合わせたモデル・エフォートの切り替え</h3>
             <ol class="flow" role="list">
               <li class="flow__step flow__step--issue">
                 <div class="flow__head">
@@ -551,11 +549,10 @@
                 </ul>
               </li>
             </ol>
-          </article>
+          </li>
 
-          <article class="auto-case reveal">
-            <p class="auto-case__no">08</p>
-            <h2 class="auto-case__title">画像の書き出し・圧縮・編集・作成</h2>
+          <li class="auto-case reveal">
+            <h3 class="auto-case__title">画像の書き出し・圧縮・編集・作成</h3>
             <ol class="flow" role="list">
               <li class="flow__step flow__step--issue">
                 <div class="flow__head">
@@ -609,11 +606,10 @@
                 </ul>
               </li>
             </ol>
-          </article>
+          </li>
 
-          <article class="auto-case reveal">
-            <p class="auto-case__no">09</p>
-            <h2 class="auto-case__title">React / Next.js 学習の仕組み化（出題・採点・復習）</h2>
+          <li class="auto-case reveal">
+            <h3 class="auto-case__title">React / Next.js 学習の仕組み化（出題・採点・復習）</h3>
             <ol class="flow" role="list">
               <li class="flow__step flow__step--issue">
                 <div class="flow__head">
@@ -672,8 +668,8 @@
                 </ul>
               </li>
             </ol>
-          </article>
-        </div>
+          </li>
+        </ol>
       </div>
     </section>
 
@@ -681,8 +677,7 @@
     <section class="section section--leaf">
       <div class="wrap">
         <div class="section-head reveal">
-          <span class="en">Cycle</span>
-          <span class="ja">改善の回し方</span>
+          <h2><span class="en">Cycle</span><span class="ja">改善の回し方</span></h2>
         </div>
         <p class="profile__lead reveal">
           仕組みは作って終わりにせず、AIへの依頼履歴を分析して見直しています。<strong>約4か月分・2,335件の依頼</strong>を分類し、「繰り返している指示」と「AIへの訂正」を洗い出して、<strong>優先度の高いものから共通ルールやスキルに反映</strong>しました。
@@ -703,8 +698,7 @@
     <section class="section">
       <div class="wrap">
         <div class="section-head reveal">
-          <span class="en">Results</span>
-          <span class="ja">成果</span>
+          <h2><span class="en">Results</span><span class="ja">成果</span></h2>
         </div>
 
         <ul class="auto-stats reveal" role="list">
@@ -753,35 +747,31 @@
     <section class="section section--soil">
       <div class="wrap">
         <div class="section-head reveal">
-          <span class="en">Principles</span>
-          <span class="ja">自動化で大切にしていること</span>
+          <h2><span class="en">Principles</span><span class="ja">自動化で大切にしていること</span></h2>
         </div>
-        <div class="values reveal">
-          <div class="value">
-            <p class="value__no">01</p>
+        <ul class="values reveal" role="list">
+          <li class="value">
             <h3 class="value__title">頼まれた範囲だけ動かす</h3>
             <p class="value__desc">プッシュ・本番反映・レビューは、依頼があったときだけ実行します。「ついでに」「念のため」で工程を進めないことを仕組みで保証しています。</p>
-          </div>
-          <div class="value">
-            <p class="value__no">02</p>
+          </li>
+          <li class="value">
             <h3 class="value__title">事実と推測を分ける</h3>
             <p class="value__desc">判断の根拠はデザインカンプ・公式ドキュメント・実際のファイルに置き、裏が取れないことは「未確認」と明記させています。</p>
-          </div>
-          <div class="value">
-            <p class="value__no">03</p>
+          </li>
+          <li class="value">
             <h3 class="value__title">人とAIの境界をはっきりさせる</h3>
             <p class="value__desc">実機での表示確認や本番への反映など、AIが確かめられない工程は「人が確認すること」として明示的に切り分けます。</p>
-          </div>
-          <div class="value">
-            <p class="value__no">04</p>
+          </li>
+          <li class="value">
             <h3 class="value__title">機密を外に出さない</h3>
             <p class="value__desc">認証情報や不要なファイルがリポジトリに混入しない操作だけを許可し、うっかりミスが起きにくい状態を保っています。</p>
-          </div>
-        </div>
+          </li>
+        </ul>
       </div>
     </section>
   </main>
 
+  <!-- build:footer -->
   <footer class="site-footer">
     <div class="wrap site-footer__inner">
       <a class="brand" href="index.html" aria-label="トップページへ">
@@ -797,11 +787,10 @@
           <li><a class="nav__link" href="https://github.com/Tsurushun617" target="_blank" rel="noopener noreferrer">GitHub</a></li>
         </ul>
       </nav>
-      <p class="site-footer__copy">© 2026 SHUN TSURUOKA</p>
+      <p class="site-footer__copy">© 2026 Shun Tsuruoka</p>
     </div>
   </footer>
-
-  <script src="assets/js/works-data.js"></script>
+<!-- /build:footer -->
   <script src="assets/js/main.js"></script>
 </body>
 </html>

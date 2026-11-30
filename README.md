@@ -1,76 +1,65 @@
 # Shun Tsuruoka Portfolio
 
 鶴岡駿さんのポートフォリオサイト（静的サイト / HTML・CSS・Vanilla JS）。
-サーバー費用ゼロで公開できる構成です。
+GitHub Pages で公開しています。https://tsurushun617.github.io/Myportfolio/
 
 ## 構成
 
 ```
-portfolio/
-├─ index.html        … トップ（ヘッダー / KV / 実績 / プロフィール / Contact / フッター）
-├─ works.html        … 実績一覧（すべて / Webサイト / LP で絞り込み）
-├─ work.html         … 実績詳細（work.html?id=◯◯ で表示）
-├─ about.html        … プロフィール詳細（経歴・スキル・価値観）
+├─ index.html / works.html / operations.html / about.html / automation.html   … 手書きのページ
+├─ works/<id>.html        … 制作物の詳細（★ビルドで自動生成）
+├─ operations/<id>.html   … 運用実績の詳細（★ビルドで自動生成）
+├─ work.html / operation.html … 旧URL（?id=）から新しい詳細ページへ移動させる殻（ビルドで生成）
+├─ 404.html / robots.txt / sitemap.xml   … ビルドで生成
+├─ scripts/build.mjs      … ビルドスクリプト
 └─ assets/
-   ├─ css/style.css        … デザイン（:root にカラー等のトークンを集約）
-   ├─ js/works-data.js     … ★実績データ（ここを編集すれば一覧・詳細に反映）
-   ├─ js/main.js           … 一覧描画・絞り込み・詳細描画・ナビ
-   └─ images/works/        … 実績サムネ置き場（任意）
+   ├─ css/style.css            … デザイン（:root にトークンを集約）
+   ├─ js/works-data.js         … ★制作物データ
+   ├─ js/operations-data.js    … ★運用実績データ
+   ├─ js/templates.js          … カード・詳細のHTMLテンプレート（ブラウザとビルド共用）
+   ├─ js/main.js               … ナビ・絞り込み・表示アニメーション
+   └─ images/                  … 画像（works/ にサムネイル、ogp.png は共有用）
 ```
 
-## 公開前にやること（プレースホルダの差し替え）
+## 更新の流れ（重要）
 
-1. ~~**メールアドレス**~~ … 設定済み（`tsurunote@gmail.com`）。
-2. **GitHub URL** … 全ページのフッター `https://github.com/` をご自身のGitHub URLに。
-3. **実績の内容確認** … `assets/js/works-data.js` の `[要確認]` が付いた2件（inochiryo / cinematic）のタイトル・説明・担当範囲をご確認・修正ください。（inadog・吾嬬製作所は反映済み）
-4. **プロフィール写真** … `PHOTO` のプレースホルダ部分。画像を使う場合は `index.html` / `about.html` の `.profile__photo` を `<img src="assets/images/profile.jpg" alt="鶴岡 駿">` に置き換え。
-5. **実績サムネ（任意）** … 各サイトのスクショを `assets/images/works/` に置き、`works-data.js` の各 `thumb` にパスを指定（例: `"assets/images/works/matsuda.jpg"`）。未指定なら自動でプレースホルダ表示。
+一覧・詳細ページはデータからビルドで書き出す方式です（JS が動かなくても内容が見えるようにするため）。
 
-> ※電話番号・住所・生年月日は、公開サイトには載せていません（個人情報のため）。履歴書の情報をそのまま公開しないようご注意ください。
+1. `assets/js/works-data.js` または `operations-data.js` を編集する
+2. **`node scripts/build.mjs` を実行する**（Node.js が必要）
+3. 変更されたファイルをコミット・push する
 
-## 実績の追加・編集方法
+ヘッダー・フッター・一覧は各ページの `<!-- build:... -->` の間に書き出されます。このマーカーの間は手で編集しないでください（次のビルドで上書きされます）。
 
-`assets/js/works-data.js` の配列に1件追加するだけです。
+## 制作物の追加
+
+`works-data.js` の配列に1件追加し、ビルドします。
 
 ```js
 {
-  id: "new-site",          // URLの ?id= に使う（半角英数）
+  id: "new-site",          // ファイル名とURLに使う（半角英小文字・数字・ハイフン）
   title: "サイト名",
   category: "website",      // "website" か "lp"
   catLabel: "Webサイト",
-  role: "一人で制作",
+  role: "単独制作",
   url: "https://example.com/",
   summary: "一覧カード用の短い説明",
   description: "詳細ページ用の説明",
   tech: ["HTML", "CSS / SCSS", "JavaScript"],
-  thumb: ""                 // サムネ画像パス（空でOK）
+  thumb: "assets/images/works/new-site.jpg"   // 1280×800 を推奨
 }
 ```
 
-## 無料で公開する（おすすめ順）
-
-### A. GitHub Pages
-1. GitHubで新規リポジトリを作成し、このフォルダの中身をpush。
-2. リポジトリ Settings → Pages → Source を `main` ブランチ / `/ (root)` に設定。
-3. 数分後 `https://ユーザー名.github.io/リポジトリ名/` で公開。
-
-### B. Cloudflare Pages / Netlify
-- リポジトリを連携するだけ。ビルド設定は不要（Build command 空欄、Publish directory はこのフォルダ）。
-- 独自ドメインも無料で割り当て可能。
-
-### ローカル確認
-`file://` で直接開くと一部ブラウザで読み込み制限がかかる場合があるため、簡易サーバー推奨：
+## ローカル確認
 
 ```bash
-# このフォルダで
-python3 -m http.server 8000
-# → http://localhost:8000 を開く
+node scripts/build.mjs
+python3 -m http.server 8000   # または任意の静的サーバー
+# → http://localhost:8000
 ```
 
-## デザイン仕様（指定ブリーフ準拠）
+## デザイン仕様
 
-- カラー：白/淡色ベース + アクセント。トークンは `style.css` の `:root` 参照。
-- フォント：Noto Sans JP（日本語）/ Inter（英数）。
-- 角丸14px、ホバーで `translateY(-2px)`＋弾むイージング、淡いシャドウ、広めの余白。
-- `prefers-reduced-motion` 対応、キーボードフォーカス可視、レスポンシブ対応済み。
-```
+- 色・フォント・余白・動きは `style.css` の `:root` のトークンで管理（直書きしない）。
+- フォント：Zen Kaku Gothic New（見出し）/ Noto Sans JP（本文）。
+- `prefers-reduced-motion` 対応、キーボードフォーカス可視、JS なしでも本文が見える。

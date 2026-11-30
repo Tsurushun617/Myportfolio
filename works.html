@@ -6,13 +6,25 @@
   <link rel="icon" href="assets/images/favicon.svg" type="image/svg+xml">
   <title>Works 制作物｜Shun Tsuruoka Portfolio</title>
   <meta name="description" content="鶴岡駿が手がけたWebサイト・LPの制作実績一覧です。">
+  <link rel="canonical" href="https://tsurushun617.github.io/Myportfolio/works.html">
+  <meta property="og:title" content="Works 制作物｜Shun Tsuruoka Portfolio">
+  <meta property="og:description" content="鶴岡駿が手がけたWebサイト・LPの制作実績一覧です。">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="Shun Tsuruoka Portfolio">
+  <meta property="og:url" content="https://tsurushun617.github.io/Myportfolio/works.html">
+  <meta property="og:image" content="https://tsurushun617.github.io/Myportfolio/assets/images/ogp.png">
+  <meta name="twitter:card" content="summary_large_image">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Zen+Kaku+Gothic+New:wght@500;700;900&display=swap" rel="stylesheet">
+  <script>document.documentElement.classList.add("js");</script>
   <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
 
+  <!-- build:header -->
+  <a class="skip" href="#main">本文へ移動</a>
   <header class="site-header">
     <div class="wrap site-header__inner">
       <a class="brand" href="index.html" aria-label="トップページへ">
@@ -31,8 +43,9 @@
       </nav>
     </div>
   </header>
+<!-- /build:header -->
 
-  <main>
+  <main id="main">
     <section class="page-hero">
       <div class="wrap">
         <h1>Works</h1>
@@ -43,17 +56,163 @@
     <section class="section">
       <div class="wrap">
         <div class="filters" role="group" aria-label="カテゴリで絞り込み">
-          <button class="filter" data-filter="all" aria-pressed="true">すべて</button>
-          <button class="filter" data-filter="website" aria-pressed="false">Webサイト</button>
-          <button class="filter" data-filter="lp" aria-pressed="false">LP</button>
+          <button class="filter" type="button" data-filter="all" aria-pressed="true">すべて</button>
+          <button class="filter" type="button" data-filter="website" aria-pressed="false">Webサイト</button>
+          <button class="filter" type="button" data-filter="lp" aria-pressed="false">LP</button>
         </div>
         <div class="works-grid" data-works-grid>
-          <noscript><p>制作物の一覧表示にはJavaScriptが必要です。</p></noscript>
+          <!-- build:works -->
+<a class="card reveal" href="works/tkf.html" data-category="website" aria-label="東京ニットファッション工業組合（TKF）の詳細を見る">
+        <div class="card__thumb"><img src="assets/images/works/tkf.jpg" alt="東京ニットファッション工業組合（TKF）のサムネイル" width="640" height="400" loading="lazy" decoding="async"></div>
+        <div class="card__body">
+          <h2 class="card__title">東京ニットファッション工業組合（TKF）</h2>
+          <p class="card__desc">既存の組合サイトへ人材募集セクションを追加。トップ・下層6ページ・バナー3種を、Claude Codeを使って単独で実装しました。</p>
+          <div class="card__meta">
+            <span class="badge badge--cat">Webサイト</span>
+            <span class="badge badge--role">単独改修</span>
+            <span class="badge badge--code">ソースコードあり</span>
+          </div>
+          <span class="card__more">詳細を見る <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </div>
+      </a>
+<a class="card reveal" href="works/arusen.html" data-category="website" aria-label="株式会社アルセンの詳細を見る">
+        <div class="card__thumb"><img src="assets/images/works/arusen.jpg" alt="株式会社アルセンのサムネイル" width="640" height="400" loading="lazy" decoding="async"></div>
+        <div class="card__body">
+          <h2 class="card__title">株式会社アルセン</h2>
+          <p class="card__desc">独自技術で機能性素材を開発する株式会社アルセンのコーポレートサイト。Figma MCP × Claude Code を活用し、単独で制作しました。</p>
+          <div class="card__meta">
+            <span class="badge badge--cat">Webサイト</span>
+            <span class="badge badge--role">単独制作</span>
+            <span class="badge badge--code">ソースコードあり</span>
+          </div>
+          <span class="card__more">詳細を見る <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </a>
+<a class="card reveal" href="works/sakubuncafe.html" data-category="website" aria-label="あおぞら作文教室の詳細を見る">
+        <div class="card__thumb"><img src="assets/images/works/sakubuncafe.jpg" alt="あおぞら作文教室のサムネイル" width="640" height="400" loading="lazy" decoding="async"></div>
+        <div class="card__body">
+          <h2 class="card__title">あおぞら作文教室</h2>
+          <p class="card__desc">都内5校舎とオンラインで作文を指導する教室のサイト。チーム制作のなかでメインの実装を担当し、クラス・講師・教室・コラムの仕組みを作りました。</p>
+          <div class="card__meta">
+            <span class="badge badge--cat">Webサイト</span>
+            <span class="badge badge--role">チーム制作（メイン担当）</span>
+            <span class="badge badge--code">ソースコードあり</span>
+          </div>
+          <span class="card__more">詳細を見る <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </a>
+<a class="card reveal" href="works/bincho.html" data-category="website" aria-label="佐藤燃料（紀州備長炭）の詳細を見る">
+        <div class="card__thumb"><img src="assets/images/works/bincho.jpg" alt="佐藤燃料（紀州備長炭）のサムネイル" width="640" height="400" loading="lazy" decoding="async"></div>
+        <div class="card__body">
+          <h2 class="card__title">佐藤燃料（紀州備長炭）</h2>
+          <p class="card__desc">紀州備長炭など国産・輸入木炭を扱う専門商社のWordPressサイト。下層ページの実装と公開後の改修を担当し、スマホの「戻る」で先頭に戻る不具合を履歴から原因を特定して直しました。</p>
+          <div class="card__meta">
+            <span class="badge badge--cat">Webサイト</span>
+            <span class="badge badge--role">チーム制作（下層ページの実装と公開後の改修を担当）</span>
+            <span class="badge badge--code">ソースコードあり</span>
+          </div>
+          <span class="card__more">詳細を見る <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </a>
+<a class="card reveal" href="works/matsuda-motors.html" data-category="website" aria-label="松田自動車整備工場の詳細を見る">
+        <div class="card__thumb"><img src="assets/images/works/matsuda-motors.jpg" alt="松田自動車整備工場のサムネイル" width="640" height="400" loading="lazy" decoding="async"></div>
+        <div class="card__body">
+          <h2 class="card__title">松田自動車整備工場</h2>
+          <p class="card__desc">墨田区・1956年創業の自動車整備工場。車検から板金塗装、保険、車両販売までワンストップで訴求するコーポレートサイト。</p>
+          <div class="card__meta">
+            <span class="badge badge--cat">Webサイト</span>
+            <span class="badge badge--role">単独制作</span>
+            <span class="badge badge--code">ソースコードあり</span>
+          </div>
+          <span class="card__more">詳細を見る <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </a>
+<a class="card reveal" href="works/cinematic.html" data-category="website" aria-label="Cinematicの詳細を見る">
+        <div class="card__thumb"><img src="assets/images/works/cinematic.jpg" alt="Cinematicのサムネイル" width="640" height="400" loading="lazy" decoding="async"></div>
+        <div class="card__body">
+          <h2 class="card__title">Cinematic</h2>
+          <p class="card__desc">結婚式向け映像制作のShopifyサイト。チーム制作のうち、申込規約ページとコラム記事テンプレートの制作、公開後のトップ・ヘッダー・ロケーション撮影LPの改修を担当しました。</p>
+          <div class="card__meta">
+            <span class="badge badge--cat">Webサイト</span>
+            <span class="badge badge--role">チーム制作（一部ページと公開後の改修を担当）</span>
+            <span class="badge badge--code">ソースコードあり</span>
+          </div>
+          <span class="card__more">詳細を見る <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </a>
+<a class="card reveal" href="works/taniguchi-oem.html" data-category="lp" aria-label="ライオン靴クリーム OEMページの詳細を見る">
+        <div class="card__thumb"><img src="assets/images/works/taniguchi-oem.jpg" alt="ライオン靴クリーム OEMページのサムネイル" width="640" height="400" loading="lazy" decoding="async"></div>
+        <div class="card__body">
+          <h2 class="card__title">ライオン靴クリーム OEMページ</h2>
+          <p class="card__desc">ライオン靴クリーム本舗のOEM紹介ページ。ShopifyのLiquidテンプレートで実装し、BtoBの問い合わせ導線を設計。</p>
+          <div class="card__meta">
+            <span class="badge badge--cat">LP</span>
+            <span class="badge badge--role">単独制作</span>
+            <span class="badge badge--code">ソースコードあり</span>
+          </div>
+          <span class="card__more">詳細を見る <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </a>
+<a class="card reveal" href="works/g-eight.html" data-category="website" aria-label="株式会社ジーエイトの詳細を見る">
+        <div class="card__thumb"><img src="assets/images/works/g-eight.jpg" alt="株式会社ジーエイトのサムネイル" width="640" height="400" loading="lazy" decoding="async"></div>
+        <div class="card__body">
+          <h2 class="card__title">株式会社ジーエイト</h2>
+          <p class="card__desc">東京・池袋を拠点にアスベスト除去・調査と内装解体工事を専門とする株式会社ジーエイトのコーポレートサイト。</p>
+          <div class="card__meta">
+            <span class="badge badge--cat">Webサイト</span>
+            <span class="badge badge--role">単独制作</span>
+            <span class="badge badge--code">ソースコードあり</span>
+          </div>
+          <span class="card__more">詳細を見る <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </a>
+<a class="card reveal" href="works/inochiryo.html" data-category="lp" aria-label="命涼（inochiryo）LPの詳細を見る">
+        <div class="card__thumb"><img src="assets/images/works/inochiryo.jpg" alt="命涼（inochiryo）LPのサムネイル" width="640" height="400" loading="lazy" decoding="async"></div>
+        <div class="card__body">
+          <h2 class="card__title">命涼（inochiryo）LP</h2>
+          <p class="card__desc">製造工場・建設現場向け熱中症対策ブース「命涼（らく冷えブース）」の商品LP。ブースの特長と問い合わせ導線を単独で設計・制作。</p>
+          <div class="card__meta">
+            <span class="badge badge--cat">LP</span>
+            <span class="badge badge--role">単独制作</span>
+            <span class="badge badge--code">ソースコードあり</span>
+          </div>
+          <span class="card__more">詳細を見る <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </a>
+<a class="card reveal" href="works/inadog.html" data-category="website" aria-label="inadogの詳細を見る">
+        <div class="card__thumb"><img src="assets/images/works/inadog.jpg" alt="inadogのサムネイル" width="640" height="400" loading="lazy" decoding="async"></div>
+        <div class="card__body">
+          <h2 class="card__title">inadog</h2>
+          <p class="card__desc">中小企業の経営者向けYouTube運用サポートを提供するコーポレートサイト。代表・稲田の実績とサービス内容を訴求。</p>
+          <div class="card__meta">
+            <span class="badge badge--cat">Webサイト</span>
+            <span class="badge badge--role">チーム制作</span>
+            
+          </div>
+          <span class="card__more">詳細を見る <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </a>
+<a class="card reveal" href="works/azmas-tray.html" data-category="lp" aria-label="吾嬬製作所 トレー商品LPの詳細を見る">
+        <div class="card__thumb"><img src="assets/images/works/azmas-tray.jpg" alt="吾嬬製作所 トレー商品LPのサムネイル" width="640" height="400" loading="lazy" decoding="async"></div>
+        <div class="card__body">
+          <h2 class="card__title">吾嬬製作所 トレー商品LP</h2>
+          <p class="card__desc">墨田区で創業100年超の真空成型メーカー・吾嬬製作所のトレー商品LP。小ロット・オーダーメイドの強みを訴求。</p>
+          <div class="card__meta">
+            <span class="badge badge--cat">LP</span>
+            <span class="badge badge--role">単独制作（公開後の写真更新は別メンバー）</span>
+            <span class="badge badge--code">ソースコードあり</span>
+          </div>
+          <span class="card__more">詳細を見る <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+        </div>
+      </a>
+<!-- /build:works -->
+        </div>
+        <p class="empty-note" data-works-empty hidden>該当する制作物がありません。</p>
       </div>
     </section>
   </main>
 
+  <!-- build:footer -->
   <footer class="site-footer">
     <div class="wrap site-footer__inner">
       <a class="brand" href="index.html" aria-label="トップページへ">
@@ -69,11 +228,13 @@
           <li><a class="nav__link" href="https://github.com/Tsurushun617" target="_blank" rel="noopener noreferrer">GitHub</a></li>
         </ul>
       </nav>
-      <p class="site-footer__copy">© 2026 SHUN TSURUOKA</p>
+      <p class="site-footer__copy">© 2026 Shun Tsuruoka</p>
     </div>
   </footer>
+<!-- /build:footer -->
 
   <script src="assets/js/works-data.js"></script>
+  <script src="assets/js/templates.js"></script>
   <script src="assets/js/main.js"></script>
 </body>
 </html>
