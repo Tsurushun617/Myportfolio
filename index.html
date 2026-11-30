@@ -258,37 +258,94 @@
             <li><span>5</span><strong>専門</strong><small>体系化・方針策定・登壇</small></li>
           </ol>
 
-          <table class="skills-table">
-            <caption class="visually-hidden">使用言語・ツールと、自己評価のレベル</caption>
-            <thead>
-              <tr><th scope="col">名称</th><th scope="col">レベル</th><th scope="col">内容</th></tr>
-            </thead>
-            <tbody>
-              <tr><th scope="colgroup" colspan="3" class="skills-table__group">Frontend</th></tr>
-              <tr><th scope="row">HTML</th><td class="skills-table__level">レベル 4 / 5<strong>高度</strong></td><td><p>コーポレートサイトやLPで、構造・保守性・アクセシビリティを意識したマークアップに対応します。</p></td></tr>
-              <tr><th scope="row">CSS / SCSS</th><td class="skills-table__level">レベル 4 / 5<strong>高度</strong></td><td><p>デザインカンプの再現、レスポンシブ対応、後から修正しやすいスタイル設計を実務で行っています。</p></td></tr>
-              <tr><th scope="row">JavaScript</th><td class="skills-table__level">レベル 3 / 5<strong>実務</strong></td><td><p>DOM操作を中心に、WebサイトのUI制御やインタラクションを実装できます。</p></td></tr>
-            </tbody>
-            <tbody>
-              <tr><th scope="colgroup" colspan="3" class="skills-table__group">CMS / Backend</th></tr>
-              <tr><th scope="row">WordPress</th><td class="skills-table__level">レベル 4 / 5<strong>高度</strong></td><td><p>サイト構築・改修から、ACF・CPT UIを用いた更新しやすい管理画面の設計まで対応します。</p></td></tr>
-              <tr><th scope="row">PHP</th><td class="skills-table__level">レベル 3 / 5<strong>実務</strong></td><td><p>WordPressのテンプレート編集や、CMSのデータを利用した動的なページ実装に使用しています。</p></td></tr>
-              <tr><th scope="row">Shopify / Liquid</th><td class="skills-table__level">レベル 3 / 5<strong>実務</strong></td><td><p>Liquidテンプレートを用いたページ制作や、既存テーマに合わせたコンテンツ実装に対応します。</p></td></tr>
-            </tbody>
-            <tbody>
-              <tr><th scope="colgroup" colspan="3" class="skills-table__group">Development / Workflow</th></tr>
-              <tr><th scope="row">Git / GitHub</th><td class="skills-table__level">レベル 4 / 5<strong>高度</strong></td><td><p>ブランチ運用や共同開発に加え、AIによるコミットメッセージ生成など作業効率化にも活用しています。</p></td></tr>
-              <tr><th scope="row">Figma</th><td class="skills-table__level">レベル 3 / 5<strong>実務</strong></td><td><p>デザインデータの確認・実装に加え、Figma MCPを通じたAIコーディング連携にも取り組んでいます。</p></td></tr>
-              <tr><th scope="row">AIコーディング</th><td class="skills-table__level">レベル 4 / 5<strong>高度</strong></td><td><p>Cursor・Claude Codeへ規約や設計意図を共有し、実装・調査・検証の品質と速度を高めています。</p></td></tr>
-            </tbody>
-            <tbody>
-              <tr><th scope="colgroup" colspan="3" class="skills-table__group">Analytics</th></tr>
-              <tr><th scope="row">GA4</th><td class="skills-table__level">レベル 4 / 5<strong>高度</strong></td><td><p>アクセスデータの分析から改善提案まで担当。Google アナリティクス認定資格を取得しています。</p></td></tr>
-              <tr><th scope="row">Google Tag Manager</th><td class="skills-table__level">レベル 3 / 5<strong>実務</strong></td><td><p>サイトへの設置・初期設定から、キーイベントの設定と動作確認まで対応します。</p></td></tr>
-              <tr><th scope="row">Search Console</th><td class="skills-table__level">レベル 3 / 5<strong>実務</strong></td><td><p>検索パフォーマンスやインデックス状況を確認し、流入状況の把握と課題調査に活用しています。</p></td></tr>
-              <tr><th scope="row">Microsoft Clarity</th><td class="skills-table__level">レベル 3 / 5<strong>実務</strong></td><td><p>設置・初期設定に加え、ヒートマップやセッション録画を用いたユーザー行動の分析に活用しています。</p></td></tr>
-            </tbody>
-          </table>
+          <div class="skill-category">
+            <h4 class="skill-category__title">Frontend</h4>
+            <ul class="skill-cards" role="list">
+              <li class="skill-card">
+                <div class="skill-card__head"><h5>HTML</h5><span class="skill-card__level">レベル 4 / 5 <strong>高度</strong></span></div>
+                <div class="skill-meter" aria-hidden="true"><span class="is-active"></span><span class="is-active"></span><span class="is-active"></span><span class="is-active"></span><span></span></div>
+                <p>コーポレートサイトやLPで、構造・保守性・アクセシビリティを意識したマークアップに対応します。</p>
+              </li>
+              <li class="skill-card">
+                <div class="skill-card__head"><h5>CSS / SCSS</h5><span class="skill-card__level">レベル 4 / 5 <strong>高度</strong></span></div>
+                <div class="skill-meter" aria-hidden="true"><span class="is-active"></span><span class="is-active"></span><span class="is-active"></span><span class="is-active"></span><span></span></div>
+                <p>デザインカンプの再現、レスポンシブ対応、後から修正しやすいスタイル設計を実務で行っています。</p>
+              </li>
+              <li class="skill-card">
+                <div class="skill-card__head"><h5>JavaScript</h5><span class="skill-card__level">レベル 3 / 5 <strong>実務</strong></span></div>
+                <div class="skill-meter" aria-hidden="true"><span class="is-active"></span><span class="is-active"></span><span class="is-active"></span><span></span><span></span></div>
+                <p>DOM操作を中心に、WebサイトのUI制御やインタラクションを実装できます。</p>
+              </li>
+            </ul>
+          </div>
+
+          <div class="skill-category">
+            <h4 class="skill-category__title">CMS / Backend</h4>
+            <ul class="skill-cards" role="list">
+              <li class="skill-card">
+                <div class="skill-card__head"><h5>WordPress</h5><span class="skill-card__level">レベル 4 / 5 <strong>高度</strong></span></div>
+                <div class="skill-meter" aria-hidden="true"><span class="is-active"></span><span class="is-active"></span><span class="is-active"></span><span class="is-active"></span><span></span></div>
+                <p>サイト構築・改修から、ACF・CPT UIを用いた更新しやすい管理画面の設計まで対応します。</p>
+              </li>
+              <li class="skill-card">
+                <div class="skill-card__head"><h5>PHP</h5><span class="skill-card__level">レベル 3 / 5 <strong>実務</strong></span></div>
+                <div class="skill-meter" aria-hidden="true"><span class="is-active"></span><span class="is-active"></span><span class="is-active"></span><span></span><span></span></div>
+                <p>WordPressのテンプレート編集や、CMSのデータを利用した動的なページ実装に使用しています。</p>
+              </li>
+              <li class="skill-card">
+                <div class="skill-card__head"><h5>Shopify / Liquid</h5><span class="skill-card__level">レベル 3 / 5 <strong>実務</strong></span></div>
+                <div class="skill-meter" aria-hidden="true"><span class="is-active"></span><span class="is-active"></span><span class="is-active"></span><span></span><span></span></div>
+                <p>Liquidテンプレートを用いたページ制作や、既存テーマに合わせたコンテンツ実装に対応します。</p>
+              </li>
+            </ul>
+          </div>
+
+          <div class="skill-category">
+            <h4 class="skill-category__title">Development / Workflow</h4>
+            <ul class="skill-cards" role="list">
+              <li class="skill-card">
+                <div class="skill-card__head"><h5>Git / GitHub</h5><span class="skill-card__level">レベル 4 / 5 <strong>高度</strong></span></div>
+                <div class="skill-meter" aria-hidden="true"><span class="is-active"></span><span class="is-active"></span><span class="is-active"></span><span class="is-active"></span><span></span></div>
+                <p>ブランチ運用や共同開発に加え、AIによるコミットメッセージ生成など作業効率化にも活用しています。</p>
+              </li>
+              <li class="skill-card">
+                <div class="skill-card__head"><h5>Figma</h5><span class="skill-card__level">レベル 3 / 5 <strong>実務</strong></span></div>
+                <div class="skill-meter" aria-hidden="true"><span class="is-active"></span><span class="is-active"></span><span class="is-active"></span><span></span><span></span></div>
+                <p>デザインデータの確認・実装に加え、Figma MCPを通じたAIコーディング連携にも取り組んでいます。</p>
+              </li>
+              <li class="skill-card">
+                <div class="skill-card__head"><h5>AIコーディング</h5><span class="skill-card__level">レベル 4 / 5 <strong>高度</strong></span></div>
+                <div class="skill-meter" aria-hidden="true"><span class="is-active"></span><span class="is-active"></span><span class="is-active"></span><span class="is-active"></span><span></span></div>
+                <p>Cursor・Claude Codeへ規約や設計意図を共有し、実装・調査・検証の品質と速度を高めています。</p>
+              </li>
+            </ul>
+          </div>
+
+          <div class="skill-category">
+            <h4 class="skill-category__title">Analytics</h4>
+            <ul class="skill-cards" role="list">
+              <li class="skill-card">
+                <div class="skill-card__head"><h5>GA4</h5><span class="skill-card__level">レベル 4 / 5 <strong>高度</strong></span></div>
+                <div class="skill-meter" aria-hidden="true"><span class="is-active"></span><span class="is-active"></span><span class="is-active"></span><span class="is-active"></span><span></span></div>
+                <p>アクセスデータの分析から改善提案まで担当。Google アナリティクス認定資格を取得しています。</p>
+              </li>
+              <li class="skill-card">
+                <div class="skill-card__head"><h5>Google Tag Manager</h5><span class="skill-card__level">レベル 3 / 5 <strong>実務</strong></span></div>
+                <div class="skill-meter" aria-hidden="true"><span class="is-active"></span><span class="is-active"></span><span class="is-active"></span><span></span><span></span></div>
+                <p>サイトへの設置・初期設定から、キーイベントの設定と動作確認まで対応します。</p>
+              </li>
+              <li class="skill-card">
+                <div class="skill-card__head"><h5>Search Console</h5><span class="skill-card__level">レベル 3 / 5 <strong>実務</strong></span></div>
+                <div class="skill-meter" aria-hidden="true"><span class="is-active"></span><span class="is-active"></span><span class="is-active"></span><span></span><span></span></div>
+                <p>検索パフォーマンスやインデックス状況を確認し、流入状況の把握と課題調査に活用しています。</p>
+              </li>
+              <li class="skill-card">
+                <div class="skill-card__head"><h5>Microsoft Clarity</h5><span class="skill-card__level">レベル 3 / 5 <strong>実務</strong></span></div>
+                <div class="skill-meter" aria-hidden="true"><span class="is-active"></span><span class="is-active"></span><span class="is-active"></span><span></span><span></span></div>
+                <p>設置・初期設定に加え、ヒートマップやセッション録画を用いたユーザー行動の分析に活用しています。</p>
+              </li>
+            </ul>
+          </div>
 
           <div class="skills-tools">
             <p class="skills-tools__label">Business tools</p>
